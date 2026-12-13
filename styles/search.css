@@ -1,0 +1,358 @@
+/* =========================================================
+   ARAM CAFE — جستجوی نوبار (همه‌ی صفحات)
+   دسکتاپ ≥۱۱۰۰px: فیلد داخل نوبار؛ کوچک‌تر: دکمه‌ی ذره‌بین که پنل را باز می‌کند.
+   ========================================================= */
+
+.nav-search {
+  --sr-text: #553318;
+  --sr-muted: rgba(85, 51, 24, 0.62);
+  --sr-bg: #fbf5ec;
+  --sr-border: rgba(85, 51, 24, 0.14);
+  --sr-hover: rgba(190, 119, 38, 0.14);
+  --sr-mark: #8a561b;
+  --sr-thumb: rgba(190, 119, 38, 0.13);
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+[data-theme="dark"] .nav-search {
+  --sr-text: #fbf5ec;
+  --sr-muted: rgba(251, 245, 236, 0.62);
+  --sr-bg: #2a190d;
+  --sr-border: rgba(255, 226, 190, 0.16);
+  --sr-hover: rgba(239, 183, 105, 0.14);
+  --sr-mark: #efb769;
+  --sr-thumb: rgba(239, 183, 105, 0.14);
+}
+
+/* ---------- دکمه‌ی ذره‌بین (فقط عرض کم) ---------- */
+.nav-search-toggle {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 4.4rem;
+  height: 4.4rem;
+  padding: 0;
+  border: 0.1rem solid rgba(255, 226, 190, 0.22);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--cream, #fbf5ec);
+  cursor: pointer;
+  transition: background-color 150ms ease-out;
+}
+.nav-search-toggle svg {
+  width: 2rem;
+  height: 2rem;
+}
+.nav-search-toggle:hover,
+.nav-search.is-open .nav-search-toggle {
+  background: rgba(255, 255, 255, 0.12);
+}
+.nav-search-toggle:focus-visible,
+.nav-search-clear:focus-visible {
+  outline: 0.2rem solid var(--caramel-light, #efb769);
+  outline-offset: 0.2rem;
+}
+
+/* ---------- فیلد ---------- */
+.nav-search-panel {
+  position: relative;
+}
+
+.nav-search-form {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  width: 22rem;
+  height: 4.4rem;
+  margin: 0;
+  padding: 0 1.4rem;
+  border: 0.1rem solid rgba(255, 226, 190, 0.22);
+  border-radius: 99rem;
+  background: rgba(255, 255, 255, 0.07);
+  color: var(--cream, #fbf5ec);
+  transition:
+    border-color 150ms ease-out,
+    background-color 150ms ease-out,
+    box-shadow 150ms ease-out;
+}
+.nav-search-form:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+.nav-search-form:focus-within {
+  border-color: var(--caramel-light, #efb769);
+  background: rgba(255, 255, 255, 0.12);
+  box-shadow: 0 0 0 0.3rem rgba(239, 183, 105, 0.2);
+}
+
+.nav-search-glyph {
+  display: grid;
+  flex: 0 0 auto;
+  color: rgba(251, 245, 236, 0.7);
+}
+.nav-search-glyph svg {
+  width: 1.8rem;
+  height: 1.8rem;
+}
+
+.nav-search-input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--cream, #fbf5ec);
+  font: inherit;
+  font-size: 1.4rem;
+  -webkit-appearance: none;
+  appearance: none;
+}
+.nav-search-input::placeholder {
+  color: rgba(251, 245, 236, 0.55);
+  opacity: 1;
+}
+.nav-search-input::-webkit-search-cancel-button,
+.nav-search-input::-webkit-search-decoration {
+  display: none;
+  -webkit-appearance: none;
+}
+
+.nav-search-clear {
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  width: 2.6rem;
+  height: 2.6rem;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--cream, #fbf5ec);
+  cursor: pointer;
+}
+.nav-search-clear[hidden] {
+  display: none;
+}
+.nav-search-clear svg {
+  width: 1.2rem;
+  height: 1.2rem;
+}
+.nav-search-clear:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+/* ---------- لیست پیشنهادها ---------- */
+.nav-search-list {
+  position: absolute;
+  top: calc(100% + 1rem);
+  inset-inline-start: 0;
+  z-index: 300;
+  width: 36rem;
+  max-width: calc(100vw - 2.4rem);
+  max-height: min(62vh, 44rem);
+  margin: 0;
+  padding: 0.6rem;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  list-style: none;
+  border: 0.1rem solid var(--sr-border);
+  border-radius: 2rem;
+  background: var(--sr-bg);
+  color: var(--sr-text);
+  box-shadow:
+    0 0.2rem 0.6rem rgba(0, 0, 0, 0.18),
+    0 1.6rem 4rem rgba(0, 0, 0, 0.35);
+  animation: nsrIn 160ms ease-out;
+}
+.nav-search-list[hidden] {
+  display: none;
+}
+
+@keyframes nsrIn {
+  from {
+    opacity: 0;
+    transform: translateY(-0.6rem);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.nsr-heading,
+.nsr-empty {
+  padding: 0.8rem 1rem 0.5rem;
+  color: var(--sr-muted);
+  font-size: 1.2rem;
+  line-height: 1.8;
+}
+.nsr-empty {
+  padding-bottom: 0.8rem;
+  font-size: 1.3rem;
+}
+
+.nsr {
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+  min-height: 5.6rem;
+  padding: 0.7rem 0.9rem;
+  border-radius: 1.4rem;
+  cursor: pointer;
+  transition: background-color 120ms ease-out;
+}
+.nsr.is-active {
+  background: var(--sr-hover);
+}
+
+.nsr-thumb {
+  display: grid;
+  place-items: center;
+  flex: 0 0 4.2rem;
+  width: 4.2rem;
+  height: 4.2rem;
+  overflow: hidden;
+  border-radius: 1.1rem;
+  background: var(--sr-thumb);
+}
+.nsr-thumb img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.nsr-thumb-icon {
+  color: var(--sr-mark);
+}
+.nsr-thumb-icon svg {
+  width: 2.1rem;
+  height: 2.1rem;
+}
+
+.nsr-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.nsr-title {
+  overflow: hidden;
+  font-size: 1.5rem;
+  font-weight: 600;
+  line-height: 1.7;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.nsr-title mark {
+  background: transparent;
+  color: var(--sr-mark);
+  font-weight: 800;
+}
+.nsr-sub {
+  overflow: hidden;
+  color: var(--sr-muted);
+  font-size: 1.2rem;
+  line-height: 1.6;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.nav-search-status {
+  position: absolute;
+  width: 0.1rem;
+  height: 0.1rem;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ---------- کارت پیداشده در صفحه‌ی منو ---------- */
+.menu-item.is-found {
+  animation: nsrFound 2.4s ease-out 1;
+}
+@keyframes nsrFound {
+  0%,
+  60% {
+    box-shadow:
+      0 0 0 0.5rem rgba(239, 183, 105, 0.85),
+      var(--shadow-soft, 0 1rem 3rem rgba(0, 0, 0, 0.35));
+  }
+  100% {
+    box-shadow:
+      0 0 0 0.5rem rgba(239, 183, 105, 0),
+      var(--shadow-soft, 0 1rem 3rem rgba(0, 0, 0, 0.35));
+  }
+}
+
+#gallery {
+  scroll-margin-top: 9rem;
+}
+
+/* ---------- عرض کم: دکمه + پنل زیر نوبار ---------- */
+@media (max-width: 1099.98px) {
+  .nav-search {
+    position: static; /* پنل نسبت به خود نوبار جایگذاری شود */
+  }
+  .nav-search-toggle {
+    display: inline-flex;
+  }
+  .nav-search-panel {
+    position: absolute;
+    top: calc(100% + 0.8rem);
+    right: 0;
+    left: 0;
+    z-index: 300;
+    display: none;
+    padding: 0.8rem;
+    border: 0.1rem solid rgba(255, 226, 190, 0.16);
+    border-radius: 2.4rem;
+    background: rgba(34, 19, 9, 0.98);
+    box-shadow:
+      0 0.2rem 0.6rem rgba(0, 0, 0, 0.25),
+      0 1.6rem 4rem rgba(0, 0, 0, 0.4);
+  }
+  .nav-search.is-open .nav-search-panel {
+    display: block;
+    animation: nsrIn 160ms ease-out;
+  }
+  .nav-search-form {
+    width: 100%;
+  }
+  .nav-search-input {
+    font-size: 1.6rem; /* جلوگیری از زوم خودکار iOS */
+  }
+  .nav-search {
+    --sr-text: #fbf5ec;
+    --sr-muted: rgba(251, 245, 236, 0.62);
+    --sr-hover: rgba(239, 183, 105, 0.14);
+    --sr-mark: #efb769;
+    --sr-thumb: rgba(239, 183, 105, 0.14);
+  }
+  .nav-search-list {
+    position: static;
+    width: auto;
+    max-width: none;
+    max-height: min(52vh, 36rem);
+    margin-top: 0.6rem;
+    padding: 0.2rem 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+    animation: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav-search-list,
+  .nav-search.is-open .nav-search-panel,
+  .menu-item.is-found {
+    animation: none !important;
+  }
+  .menu-item.is-found {
+    outline: 0.4rem solid rgba(239, 183, 105, 0.85);
+    outline-offset: 0.2rem;
+  }
+}

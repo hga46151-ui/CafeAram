@@ -1,0 +1,205 @@
+/* =====================================================================
+   انیمیشن دم‌آوری قهوه — کافه آرام
+   قوری، جریان قهوه و فنجان در سمت چپ صفحه
+
+   - position: absolute داخل .site-body (نه fixed)، پس با صفحه اسکرول می‌شود؛ کل صحنه به سمت راست آینه شده است.
+   - فقط transform / opacity (و برای هایلایت جریان، stroke-dashoffset روی یک خط باریک).
+   - سطح قهوه‌ی فنجان کاملاً ثابت است؛ فقط بخار حرکت می‌کند.
+   ===================================================================== */
+
+.pour-scene {
+  position: absolute;
+  inset: 0;
+  z-index: 2; /* بالاتر از هیرو، پایین‌تر از نوبار (z-index: 100) */
+  overflow: hidden; /* هیچ اسکرول افقی یا تغییر ارتفاعی ایجاد نمی‌شود */
+  pointer-events: none;
+  /* صحنه بدون آینه‌کردن نمایش داده می‌شود تا قوری، جریان و فنجان در سمت چپ باشند. */
+  --pour-ease: cubic-bezier(0.45, 0, 0.2, 1);
+  --tilt: -46deg;
+}
+
+.pour-pot,
+.pour-cup,
+.pour-stream {
+  position: absolute;
+  overflow: visible;
+}
+
+.pour-pot,
+.pour-cup {
+  opacity: 0;
+  transition: opacity 0.8s ease-out;
+}
+
+.pour-scene.is-ready .pour-pot,
+.pour-scene.is-ready .pour-cup {
+  opacity: 1;
+}
+
+/* ---------- قوری: فقط یک بار کج می‌شود و همان‌جا می‌ماند ---------- */
+.pour-pot {
+  transform: rotate(0deg);
+  will-change: transform;
+  filter: drop-shadow(0 0.4rem 0.7rem rgba(20, 8, 2, 0.28));
+}
+
+.pour-scene.is-tilting .pour-pot {
+  animation: pot-tilt 2.6s var(--pour-ease) forwards;
+}
+
+@keyframes pot-tilt {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(var(--tilt));
+  }
+}
+
+.pour-cup {
+  filter: drop-shadow(0 0.4rem 0.7rem rgba(20, 8, 2, 0.28));
+}
+
+/* ---------- جریان قهوه ---------- */
+.pour-stream {
+  transform-origin: 50% 0;
+  transform: scaleY(0);
+  visibility: hidden;
+  will-change: transform;
+}
+
+.pour-scene.is-pouring .pour-stream {
+  visibility: visible;
+  animation: pour-fall var(--fall, 2.4s) cubic-bezier(0.5, 0, 0.8, 0.65) forwards;
+}
+
+@keyframes pour-fall {
+  from {
+    transform: scaleY(0);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+
+.ps {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* لبه‌ی روشن ظریف: جریان روی زمینه‌های قهوه‌ای تیره هم دیده می‌شود */
+.ps-rim {
+  stroke: rgba(214, 173, 117, 0.38);
+  stroke-width: var(--sw-rim, 9px);
+}
+.ps-body {
+  stroke: #3b2114;
+  stroke-width: var(--sw, 7px);
+}
+.ps-core {
+  stroke: #59351f;
+  stroke-width: var(--sw-core, 3.5px);
+}
+
+.ps-pool {
+  fill: #3b2114;
+  stroke: rgba(214, 173, 117, 0.5);
+  stroke-width: 0.8px;
+}
+
+/* هایلایت‌های متحرک: از قوری به سمت فنجان می‌لغزند (حلقه‌ی بدون پرش) */
+.ps-glint {
+  stroke-linecap: round;
+  transform: translateX(var(--gx, -1px));
+}
+.ps-glint-a {
+  stroke: #d6ad75;
+  stroke-width: var(--sw-ga, 1.3px);
+  stroke-dasharray: 16 54;
+  opacity: 0.85;
+  animation: pour-flow-a 0.7s linear infinite;
+}
+.ps-glint-b {
+  stroke: #b77b45;
+  stroke-width: var(--sw-gb, 0.9px);
+  stroke-dasharray: 7 33;
+  opacity: 0.9;
+  animation: pour-flow-b 0.5s linear infinite;
+}
+
+@keyframes pour-flow-a {
+  to {
+    stroke-dashoffset: -70;
+  }
+}
+@keyframes pour-flow-b {
+  to {
+    stroke-dashoffset: -40;
+  }
+}
+
+/* ---------- بخار فنجان: سه خط ظریف، آرام و کم‌تراکم ---------- */
+.cup-steam path {
+  opacity: 0;
+  transform: translateY(6px);
+  animation: cup-steam 7s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+.cup-steam path:nth-child(2) {
+  animation-duration: 8s;
+  animation-delay: 2.4s;
+}
+.cup-steam path:nth-child(3) {
+  animation-duration: 7.5s;
+  animation-delay: 4.6s;
+}
+
+@keyframes cup-steam {
+  0% {
+    transform: translate(0, 8px);
+    opacity: 0;
+  }
+  22% {
+    opacity: 0.95;
+  }
+  60% {
+    transform: translate(3px, -6px);
+    opacity: 0.7;
+  }
+  100% {
+    transform: translate(-2px, -18px);
+    opacity: 0;
+  }
+}
+
+/* ---------- تب غیرفعال: همه چیز متوقف ---------- */
+.pour-scene.is-paused .ps-glint,
+.pour-scene.is-paused .cup-steam path {
+  animation-play-state: paused;
+}
+
+/* ---------- کاهش حرکت: صحنه ثابت (قوری کج، جریان کامل، بخار کم‌رنگ) ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .pour-pot,
+  .pour-cup {
+    transition: none !important;
+  }
+  .pour-scene .pour-pot {
+    animation: none !important;
+    transform: rotate(var(--tilt)) !important;
+  }
+  .pour-scene .pour-stream {
+    animation: none !important;
+    visibility: visible !important;
+    transform: none !important;
+  }
+  .ps-glint {
+    animation: none !important;
+  }
+  .cup-steam path {
+    animation: none !important;
+    opacity: 0.45 !important;
+    transform: none !important;
+  }
+}

@@ -1,0 +1,667 @@
+/* =====================================================================
+   سبد خرید کافه آرام: آیکون نوبار + سایدمنوی چپ + دکمه‌ی افزودن + cart.html
+   فقط رنگ‌ها و فونت‌های موجود سایت. انیمیشن‌ها فقط transform/opacity.
+   ===================================================================== */
+:root {
+  --c-paper: var(--cream, #fbf5ec);
+  --c-card: #fffdf9;
+  --c-ink: #3a2312;
+  --c-ink-soft: #7a5a3c;
+  --c-line: rgba(85, 51, 24, 0.16);
+  --c-accent: var(--brown2, #be7726);
+  --c-accent-deep: var(--caramel-deep, #8a561b);
+  --c-accent-light: var(--caramel-light, #efb769);
+  --c-dark: var(--brown1, #553318);
+  --c-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+[data-theme="dark"] {
+  --c-paper: #221810;
+  --c-card: #2b1d13;
+  --c-ink: #f2e8dc;
+  --c-ink-soft: #c2a88c;
+  --c-line: rgba(242, 232, 220, 0.14);
+  --c-dark: #d4924a;
+}
+
+/* ---------- آیکون نوبار ---------- */
+.cart-toggle {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 4.4rem;
+  height: 4.4rem;
+  padding: 0;
+  border: 0.1rem solid rgba(255, 226, 190, 0.22);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--cream, #fbf5ec);
+  cursor: pointer;
+  transition: background-color 150ms ease-out;
+}
+.cart-toggle:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+.cart-toggle:focus-visible,
+.cart-close:focus-visible,
+.cart-btn:focus-visible,
+.cart-step-btn:focus-visible,
+.cart-item-del:focus-visible,
+.cart-add:focus-visible,
+.cart-empty-link:focus-visible {
+  outline: 0.3rem solid var(--c-accent-light);
+  outline-offset: 0.2rem;
+}
+.cart-ico {
+  width: 2.2rem;
+  height: 2.2rem;
+}
+.cart-ico-lg {
+  width: 4.4rem;
+  height: 4.4rem;
+}
+.cart-badge {
+  position: absolute;
+  top: -0.5rem;
+  right: -0.5rem;
+  display: grid;
+  place-items: center;
+  min-width: 2rem;
+  height: 2rem;
+  padding: 0 0.5rem;
+  border-radius: 99rem;
+  background: var(--c-accent-light);
+  color: #2a1608;
+  font-size: 1.2rem;
+  font-weight: 800;
+  line-height: 1;
+  box-shadow: 0 0 0 0.2rem #2a1608;
+}
+.cart-badge[hidden] {
+  display: none;
+}
+.cart-badge.is-bump,
+.cart-step-qty.is-bump {
+  animation: cartBump 0.35s var(--c-ease);
+}
+@keyframes cartBump {
+  40% {
+    transform: scale(1.35);
+  }
+}
+
+/* ---------- قفل اسکرول ---------- */
+html.cart-lock {
+  overflow: hidden;
+  padding-right: var(--cart-sbw, 0);
+}
+
+/* ---------- پس‌زمینه‌ی تاریک ---------- */
+.cart-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 900;
+  background: rgba(26, 14, 6, 0.55);
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 0.35s ease,
+    visibility 0s 0.35s;
+}
+.cart-overlay.is-open {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 0.35s ease;
+}
+
+/* ---------- سایدمنو: از چپ وارد می‌شود ---------- */
+.cart-drawer {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 901;
+  display: flex;
+  flex-direction: column;
+  width: min(42rem, 100vw - 3.2rem);
+  background: var(--c-paper);
+  color: var(--c-ink);
+  border-radius: 0 3rem 3rem 0;
+  box-shadow: 2.4rem 0 6rem rgba(26, 14, 6, 0.35);
+  transform: translate3d(-105%, 0, 0);
+  visibility: hidden;
+  transition:
+    transform 0.45s var(--c-ease),
+    visibility 0s 0.45s;
+  will-change: transform;
+}
+.cart-drawer.is-open {
+  transform: translate3d(0, 0, 0);
+  visibility: visible;
+  transition: transform 0.45s var(--c-ease);
+}
+.cart-drawer[hidden] {
+  display: none;
+}
+
+.cart-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.2rem;
+  padding: 2.4rem 2.4rem 1.8rem;
+  border-bottom: 0.1rem solid var(--c-line);
+}
+.cart-title {
+  margin: 0;
+  font-family: "Morabba", "Vazirmatn", Tahoma, sans-serif;
+  font-size: 3rem;
+  font-weight: 400;
+  line-height: 1.3;
+  color: var(--c-ink);
+}
+.cart-sub {
+  margin: 0.2rem 0 0;
+  font-size: 1.4rem;
+  color: var(--c-ink-soft);
+}
+.cart-sub[hidden] {
+  display: none;
+}
+.cart-close {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 4.4rem;
+  height: 4.4rem;
+  border: 0.1rem solid var(--c-line);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--c-ink);
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    transform 0.25s ease;
+}
+.cart-close:hover {
+  background: var(--c-card);
+  transform: rotate(90deg);
+}
+
+.cart-body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 1.6rem 2rem;
+}
+
+/* ---------- ردیف محصول ---------- */
+.cart-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.cart-list[hidden],
+.cart-empty[hidden],
+.cart-foot[hidden] {
+  display: none;
+}
+.cart-item {
+  position: relative;
+  display: grid;
+  grid-template-columns: 7.2rem minmax(0, 1fr) auto;
+  grid-template-areas:
+    "img info del"
+    "img side side";
+  align-items: center;
+  gap: 0.6rem 1.4rem;
+  padding: 1.2rem;
+  background: var(--c-card);
+  border: 0.1rem solid var(--c-line);
+  border-radius: 2rem;
+  box-shadow: 0 0.4rem 1.2rem rgba(85, 51, 24, 0.07);
+}
+.cart-item.is-new {
+  animation: cartItemIn 0.45s var(--c-ease) both;
+  animation-delay: calc(var(--i, 0) * 0.06s + 0.12s);
+}
+.cart-item.is-leaving {
+  animation: cartItemOut 0.28s ease forwards;
+  pointer-events: none;
+}
+@keyframes cartItemIn {
+  from {
+    opacity: 0;
+    transform: translate3d(-1.6rem, 0, 0);
+  }
+}
+@keyframes cartItemOut {
+  to {
+    opacity: 0;
+    transform: translate3d(-2.4rem, 0, 0);
+  }
+}
+.cart-item-img {
+  grid-area: img;
+  width: 7.2rem;
+  height: 7.2rem;
+  object-fit: cover;
+  border-radius: 1.6rem;
+  background: rgba(190, 119, 38, 0.12);
+}
+.cart-item-info {
+  grid-area: info;
+  min-width: 0;
+}
+.cart-item-name {
+  margin: 0;
+  font-size: 1.6rem;
+  font-weight: 700;
+  line-height: 1.5;
+  color: var(--c-ink);
+}
+.cart-item-unit {
+  margin: 0;
+  font-size: 1.3rem;
+  color: var(--c-ink-soft);
+}
+.cart-item-side {
+  grid-area: side;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.cart-item-line {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: var(--c-accent-deep);
+  white-space: nowrap;
+}
+[data-theme="dark"] .cart-item-line {
+  color: var(--c-accent-light);
+}
+.cart-item-del {
+  grid-area: del;
+  align-self: start;
+  display: grid;
+  place-items: center;
+  width: 3.6rem;
+  height: 3.6rem;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--c-ink-soft);
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
+}
+.cart-item-del:hover {
+  background: rgba(190, 119, 38, 0.14);
+  color: var(--c-accent-deep);
+}
+.cart-item-del .cart-ico {
+  width: 2rem;
+  height: 2rem;
+}
+
+.cart-step {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.2rem;
+  padding: 0.3rem;
+  border: 0.1rem solid var(--c-line);
+  border-radius: 99rem;
+  background: var(--c-paper);
+}
+.cart-step-btn {
+  display: grid;
+  place-items: center;
+  width: 3.4rem;
+  height: 3.4rem;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--c-dark);
+  color: var(--c-paper);
+  cursor: pointer;
+  transition:
+    transform 0.2s ease,
+    opacity 0.2s ease;
+}
+[data-theme="dark"] .cart-step-btn {
+  color: #1b100a;
+}
+.cart-step-btn:hover:not(:disabled) {
+  transform: scale(1.08);
+}
+.cart-step-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+.cart-step-btn .cart-ico {
+  width: 1.8rem;
+  height: 1.8rem;
+}
+.cart-step-qty {
+  min-width: 3rem;
+  text-align: center;
+  font-size: 1.6rem;
+  font-weight: 800;
+  color: var(--c-ink);
+}
+
+/* ---------- حالت‌های خالی ---------- */
+.cart-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.6rem;
+  min-height: 100%;
+  padding: 3rem 1rem;
+  text-align: center;
+}
+.cart-empty-art {
+  display: grid;
+  place-items: center;
+  width: 9.6rem;
+  height: 9.6rem;
+  border-radius: 50%;
+  color: var(--c-accent-deep);
+  background: rgba(190, 119, 38, 0.1);
+  border: 0.1rem dashed var(--c-accent);
+}
+[data-theme="dark"] .cart-empty-art {
+  color: var(--c-accent-light);
+}
+.cart-empty-text {
+  margin: 0;
+  max-width: 28rem;
+  font-family: "Morabba", "Vazirmatn", Tahoma, sans-serif;
+  font-size: 2.4rem;
+  line-height: 1.6;
+  color: var(--c-ink);
+}
+.cart-empty-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  width: min(26rem, 100%);
+}
+.cart-empty-link {
+  font-size: 1.4rem;
+  color: var(--c-ink-soft);
+  text-decoration: underline;
+  text-underline-offset: 0.4rem;
+}
+.cart-empty-link:hover {
+  color: var(--c-accent-deep);
+}
+
+/* ---------- پایین سایدمنو ---------- */
+.cart-foot {
+  padding: 1.8rem 2.4rem 2.4rem;
+  border-top: 0.1rem solid var(--c-line);
+  background: var(--c-paper);
+  border-radius: 0 0 3rem 0;
+}
+.cart-sum {
+  margin: 0 0 1.4rem;
+}
+.cart-sum > div {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding: 0.3rem 0;
+  font-size: 1.4rem;
+  color: var(--c-ink-soft);
+}
+.cart-sum dt,
+.cart-sum dd {
+  margin: 0;
+}
+.cart-sum-total {
+  margin-top: 0.4rem;
+  padding-top: 0.9rem !important;
+  border-top: 0.1rem dashed var(--c-line);
+  font-size: 1.7rem !important;
+  color: var(--c-ink) !important;
+}
+.cart-sum-total dd {
+  font-size: 2rem;
+  font-weight: 800;
+  color: var(--c-accent-deep);
+}
+[data-theme="dark"] .cart-sum-total dd {
+  color: var(--c-accent-light);
+}
+.cart-foot-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+/* ---------- دکمه‌ها ---------- */
+.cart-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 4.8rem;
+  padding: 0 2.2rem;
+  border: 0.2rem solid var(--c-accent);
+  border-radius: 99rem;
+  font: inherit;
+  font-size: 1.5rem;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    transform 0.25s ease,
+    background-color 0.25s ease,
+    color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+.cart-btn-primary {
+  background: var(--c-accent);
+  color: #fffaf2;
+  box-shadow: 0 0.6rem 1.6rem rgba(190, 119, 38, 0.3);
+}
+.cart-btn-primary:hover {
+  transform: translateY(-0.2rem);
+  box-shadow: 0 1rem 2.2rem rgba(190, 119, 38, 0.4);
+}
+.cart-btn-ghost {
+  background: transparent;
+  color: var(--c-ink);
+}
+.cart-btn-ghost:hover {
+  background: var(--c-accent);
+  color: #fffaf2;
+}
+
+/* ---------- دکمه‌ی «افزودن به سبد» روی کارت‌های منو ---------- */
+.cart-add {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  margin-top: 1.1rem;
+  min-height: 4rem;
+  padding: 0 1.6rem;
+  border: 0;
+  border-radius: 99rem;
+  background: var(--brown2, #be7726);
+  color: #fffaf2;
+  font: inherit;
+  font-size: 1.4rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease,
+    background-color 0.25s ease;
+}
+.cart-add:hover {
+  transform: translateY(-0.2rem);
+  box-shadow: 0 0.8rem 1.8rem rgba(190, 119, 38, 0.35);
+}
+.cart-add .cart-ico {
+  width: 1.8rem;
+  height: 1.8rem;
+}
+.cart-add-chip {
+  padding: 0.1rem 0.8rem;
+  border-radius: 99rem;
+  background: rgba(255, 250, 242, 0.24);
+  font-size: 1.2rem;
+}
+.cart-add-chip[hidden] {
+  display: none;
+}
+.cart-add.is-added {
+  animation: cartBump 0.4s var(--c-ease);
+}
+
+/* ---------- صفحه‌ی cart.html ---------- */
+.cartpage {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  min-height: 100vh;
+  padding: calc(var(--nav-space, 7.6rem) + 3rem) 2rem 6rem;
+  background-color: var(--brown1);
+}
+.cartpage::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: -35rem;
+  left: -35rem;
+  right: 0;
+  bottom: 0;
+  background: url("../images/pattern.webp") 0 0 / 35rem;
+  opacity: 0.15;
+  will-change: transform;
+  animation: cartPattern 50s linear infinite;
+  pointer-events: none;
+}
+@keyframes cartPattern {
+  to {
+    transform: translate3d(35rem, 35rem, 0);
+  }
+}
+.cartpage-frame {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 32rem;
+  gap: 2.4rem;
+  max-width: 104rem;
+  margin: 0 auto;
+  padding: 3.4rem;
+  background: var(--c-paper);
+  color: var(--c-ink);
+  border-radius: 7rem 2.4rem 7rem 2.4rem;
+  box-shadow: var(--shadow-lift);
+}
+.cartpage-head {
+  grid-column: 1 / -1;
+}
+.cartpage-title {
+  margin: 0;
+  font-family: "Morabba", "Vazirmatn", Tahoma, sans-serif;
+  font-size: clamp(3rem, 3.6vw, 4rem);
+  font-weight: 400;
+  color: var(--c-ink);
+}
+.cartpage-sub {
+  margin: 0.4rem 0 0;
+  font-size: 1.5rem;
+  color: var(--c-ink-soft);
+}
+.cartpage .cart-empty {
+  grid-column: 1 / -1;
+  min-height: 34rem;
+  border: 0.2rem dashed var(--c-line);
+  border-radius: 2.4rem;
+}
+.cartpage-summary {
+  align-self: start;
+  position: sticky;
+  top: calc(var(--nav-space, 7.6rem) + 1rem);
+  padding: 2.2rem;
+  background: var(--c-card);
+  border: 0.1rem solid var(--c-line);
+  border-radius: 2.4rem;
+}
+.cartpage-summary[hidden] {
+  display: none;
+}
+.cartpage-summary h2 {
+  margin: 0 0 1.2rem;
+  font-family: "Morabba", "Vazirmatn", Tahoma, sans-serif;
+  font-size: 2.4rem;
+  font-weight: 400;
+}
+
+@media (max-width: 860px) {
+  .cartpage-frame {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 2.2rem 1.4rem;
+    border-radius: 4rem 1.8rem 4rem 1.8rem;
+  }
+  .cartpage-summary {
+    position: static;
+  }
+}
+@media (max-width: 480px) {
+  .cart-drawer {
+    width: min(42rem, 100vw - 2.4rem);
+  }
+  .cart-head,
+  .cart-foot {
+    padding-inline: 1.8rem;
+  }
+  .cart-body {
+    padding-inline: 1.4rem;
+  }
+  .cart-item {
+    grid-template-columns: 6rem minmax(0, 1fr) auto;
+    padding: 1rem;
+    gap: 0.4rem 1.1rem;
+  }
+  .cart-item-img {
+    width: 6rem;
+    height: 6rem;
+  }
+}
+
+/* ---------- کاهش حرکت ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .cartpage::before,
+  .cart-item.is-new,
+  .cart-badge.is-bump,
+  .cart-step-qty.is-bump,
+  .cart-add.is-added {
+    animation: none !important;
+  }
+  .cart-drawer,
+  .cart-drawer.is-open {
+    transform: none;
+    transition: opacity 0.15s linear, visibility 0s;
+    opacity: 0;
+  }
+  .cart-drawer.is-open {
+    opacity: 1;
+  }
+  .cart-close:hover,
+  .cart-add:hover,
+  .cart-btn-primary:hover {
+    transform: none;
+  }
+}

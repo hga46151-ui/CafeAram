@@ -1,0 +1,467 @@
+/******************* صفحه منو *********************/
+
+.menu {
+  background-color: var(--brown2);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 5rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.menu::before {
+  content: "";
+  --tile: 350px;
+  position: absolute;
+  top: calc(-1 * var(--tile));
+  left: calc(-1 * var(--tile));
+  right: 0;
+  bottom: 0;
+  background:
+    linear-gradient(rgba(0, 0, 0, 0.18), rgba(0, 0, 0, 0.18)),
+    url("../images/pattern.webp");
+  background-color: #be7726;
+  background-repeat: repeat;
+  background-size: 350px;
+  opacity: 0.12;
+  z-index: 0;
+  will-change: transform;
+  animation: patternSlide 40s linear infinite;
+}
+
+.menu > * {
+  position: relative;
+  z-index: 1;
+}
+
+.menu-hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 3rem 2rem 1rem;
+  text-align: center;
+}
+
+.menu-hero-icon {
+  width: 4.4rem;
+  height: 2.8rem;
+  opacity: 0;
+  transform: translateY(1.2rem);
+  animation: menuTextRise 0.6s 0s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.menu-hero-icon path:nth-child(1) {
+  animation: steamRise 2.4s 0.8s ease-in-out infinite;
+}
+.menu-hero-icon path:nth-child(2) {
+  animation: steamRise 2.4s 1s ease-in-out infinite;
+}
+.menu-hero-icon path:nth-child(3) {
+  animation: steamRise 2.4s 1.2s ease-in-out infinite;
+}
+
+.menu-eyebrow {
+  color: var(--white);
+  font-size: 1.4rem;
+  letter-spacing: 0.15em;
+  opacity: 0;
+  margin: 0.8rem 0 0;
+  transform: translateY(1.2rem);
+  animation: menuTextRise 0.6s 0.1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.menu h1 {
+  color: var(--white);
+}
+
+.menu-tex {
+  position: relative;
+  font-size: 3.4rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  margin: 1rem 0 1.6rem;
+  padding-bottom: 1.4rem;
+  text-shadow: 0 0.3rem 1rem rgba(0, 0, 0, 0.35);
+  opacity: 0;
+  transform: translateY(1.2rem);
+  animation: menuTextRise 0.6s 0.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.menu-tex::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%) scaleX(0);
+  width: 6rem;
+  height: 0.25rem;
+  border-radius: 1rem;
+  background: linear-gradient(90deg, transparent, var(--brown1), transparent);
+  animation: lineGrow 0.6s 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.menu h1 .brown {
+  color: var(--brown1);
+}
+
+.menu-subtitle {
+  color: var(--white);
+  opacity: 0;
+  font-size: 1.5rem;
+  max-width: 46rem;
+  margin: 0 0 2.5rem;
+  transform: translateY(1.2rem);
+  animation: menuTextRise 0.6s 0.3s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.menu-items {
+  width: 100%;
+  max-width: 110rem;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2rem;
+  padding: 0 2rem;
+}
+
+.menu > .menu-items .menu-item {
+  opacity: 0;
+  transform: translateY(2.5rem);
+  animation: riseIn 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.menu > .menu-items .menu-link:nth-child(1) .menu-item {
+  animation-delay: 0.4s;
+}
+.menu > .menu-items .menu-link:nth-child(2) .menu-item {
+  animation-delay: 0.48s;
+}
+.menu > .menu-items .menu-link:nth-child(3) .menu-item {
+  animation-delay: 0.56s;
+}
+.menu > .menu-items .menu-link:nth-child(4) .menu-item {
+  animation-delay: 0.64s;
+}
+
+.menu-category {
+  width: 100%;
+  max-width: 110rem;
+  margin-top: 4rem;
+  padding: 0 2rem;
+}
+
+.menu-category-title {
+  color: var(--white);
+  font-size: 2.8rem;
+  text-align: center;
+  padding-bottom: 1rem;
+  margin: 0 2rem 2rem;
+  position: relative;
+  opacity: 0;
+  transform: translateY(1.2rem);
+}
+
+.menu-category-title::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%) scaleX(0);
+  width: 10rem;
+  height: 0.25rem;
+  background: linear-gradient(90deg, transparent, var(--brown1), transparent);
+  border-radius: 1rem;
+}
+
+.menu-category .menu-item {
+  opacity: 0;
+  transform: translateY(2.5rem);
+}
+
+.menu-category.is-visible .menu-category-title {
+  animation: menuTextRise 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.menu-category.is-visible .menu-category-title::after {
+  transform: translateX(-50%) scaleX(1);
+  transition: transform 0.5s 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.menu-category.is-visible .menu-item {
+  animation: riseIn 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.menu-category.is-visible .menu-item:nth-child(1) {
+  animation-delay: 0.1s;
+}
+.menu-category.is-visible .menu-item:nth-child(2) {
+  animation-delay: 0.18s;
+}
+.menu-category.is-visible .menu-item:nth-child(3) {
+  animation-delay: 0.26s;
+}
+.menu-category.is-visible .menu-item:nth-child(4) {
+  animation-delay: 0.34s;
+}
+.menu-category.is-visible .menu-item:nth-child(5) {
+  animation-delay: 0.42s;
+}
+.menu-category.is-visible .menu-item:nth-child(6) {
+  animation-delay: 0.5s;
+}
+
+.menu-item {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  cursor: pointer;
+  border-radius: 2rem;
+  margin: 1rem 0;
+  overflow: hidden;
+  background-color: var(--white);
+  box-shadow: var(--shadow-soft);
+  border: 0.2rem solid transparent;
+  transition:
+    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.35s ease,
+    border-color 0.35s ease;
+}
+
+.menu-link {
+  display: contents;
+}
+
+.menu-item:hover {
+  transform: translateY(-0.6rem) scale(1.02);
+  box-shadow: var(--shadow-lift), var(--glow);
+  border-color: var(--brown2);
+}
+
+.menu-item-text {
+  background-color: var(--white);
+  color: var(--brown1);
+  text-align: center;
+  border-radius: 0 0 2rem 2rem;
+  padding: 1.2rem 1rem 1.4rem;
+  box-sizing: border-box;
+  margin-top: -3rem;
+  position: relative;
+  z-index: 1;
+}
+
+.menu-item-text h2 {
+  font-size: 1.8rem;
+  margin: 0 0 0.8rem;
+}
+
+.menu-item-text p {
+  font-size: 1.4rem;
+  margin: 0;
+}
+
+.menu-item-price {
+  color: var(--brown2);
+  font-weight: bold;
+  font-size: 1.5rem;
+}
+
+.menu-item-image {
+  width: 100%;
+  height: 18rem;
+  object-fit: cover;
+  border-radius: 2rem 2rem 0 0;
+  margin-bottom: 0;
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.menu-item:hover .menu-item-image {
+  transform: scale(1.08);
+}
+
+/******************* کی‌فریم‌ها *********************/
+
+@keyframes menuTextRise {
+  from {
+    opacity: 0;
+    transform: translateY(1.2rem);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes lineGrow {
+  from {
+    transform: translateX(-50%) scaleX(0);
+  }
+  to {
+    transform: translateX(-50%) scaleX(1);
+  }
+}
+
+@keyframes steamRise {
+  0%,
+  100% {
+    opacity: 0.5;
+    transform: translateY(0);
+  }
+  50% {
+    opacity: 1;
+    transform: translateY(-4px);
+  }
+}
+
+@keyframes menuPatternShift {
+  from {
+    background-position: 0 0;
+  }
+  to {
+    background-position: 350px 350px;
+  }
+}
+
+/******************* ریسپانسیو *********************/
+
+@media only screen and (max-width: 992px) {
+  .menu-items {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .menu {
+    padding-bottom: 4rem;
+  }
+
+  .menu-tex {
+    font-size: 2.4rem;
+  }
+
+  .menu-hero {
+    padding: 2.2rem 1.5rem 0.5rem;
+  }
+
+  .menu-subtitle {
+    font-size: 1.3rem;
+    margin-bottom: 1.8rem;
+  }
+
+  .menu-category {
+    margin-top: 2.6rem;
+    padding: 0 1.5rem;
+  }
+
+  .menu-category-title {
+    font-size: 2.2rem;
+    margin: 0 0 1.4rem;
+  }
+
+  /* پدینگ داخلی اضافه که با پدینگ خود .menu-category جمع می‌شد حذف شد */
+  .menu-category .menu-items {
+    padding: 0;
+  }
+}
+
+/* --- کارت‌های انتخاب دسته (بالای صفحه): دوستونه و جمع‌وجورتر --- */
+@media only screen and (max-width: 600px) {
+  .menu > .menu-items {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.2rem;
+    padding: 0 1.5rem;
+  }
+
+  .menu > .menu-items .menu-item-image {
+    height: 9rem;
+  }
+
+  .menu > .menu-items .menu-item-text {
+    padding: 0.8rem 0.6rem 1rem;
+    margin-top: -1.6rem;
+  }
+
+  .menu > .menu-items .menu-item-text h2 {
+    font-size: 1.5rem;
+    margin-bottom: 0.3rem;
+  }
+
+  .menu > .menu-items .menu-item-text p {
+    font-size: 1.15rem;
+  }
+
+  /* --- آیتم‌های داخل هر دسته: از کارت عمودی به ردیف افقی تبدیل می‌شن
+       تا اسکرول کمتر بشه و مرور منو روی موبایل راحت‌تر باشه --- */
+  .menu-category .menu-items {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .menu-category .menu-item {
+    flex-direction: row;
+    align-items: center;
+    border-radius: 1.4rem;
+    margin: 0;
+  }
+
+  .menu-category .menu-item-image {
+    width: 8rem;
+    height: 8rem;
+    min-width: 8rem;
+    border-radius: 1.2rem;
+    margin: 0.6rem;
+  }
+
+  .menu-category .menu-item-text {
+    flex: 1;
+    text-align: right;
+    margin-top: 0;
+    padding: 0.6rem 1.2rem 0.6rem 0.6rem;
+    border-radius: 0;
+    background: transparent;
+  }
+
+  .menu-category .menu-item-text h2 {
+    font-size: 1.5rem;
+    margin-bottom: 0.4rem;
+  }
+
+  .menu-category .menu-item-price {
+    font-size: 1.4rem;
+  }
+
+  .menu-category .menu-item:hover .menu-item-image {
+    transform: none;
+  }
+
+  .menu-category .menu-item:hover {
+    transform: none;
+  }
+}
+
+@media only screen and (max-width: 400px) {
+  .menu > .menu-items {
+    grid-template-columns: 1fr;
+  }
+
+  .menu > .menu-items .menu-item-image {
+    height: 11rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .menu-hero-icon,
+  .menu-hero-icon path,
+  .menu-eyebrow,
+  .menu-tex,
+  .menu-tex::after,
+  .menu-subtitle,
+  .menu > .menu-items .menu-item,
+  .menu-category-title,
+  .menu-category .menu-item,
+  .menu::before {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}

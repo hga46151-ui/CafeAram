@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+  <head>
+    <!-- تنظیمات اولیه صفحه -->
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script>
+      (function () {
+        var saved = localStorage.getItem("cafe-arameh-theme");
+        if (saved === "dark" || saved === "light") {
+          document.documentElement.setAttribute("data-theme", saved);
+        } else if (window.matchMedia("(prefers-color-scheme: dark)").matches) {
+          document.documentElement.setAttribute("data-theme", "dark");
+        }
+      })();
+    </script>
+    <link rel="stylesheet" href="./styles/normalize.css" />
+    <link rel="stylesheet" href="./styles/style.css" />
+    <link rel="stylesheet" href="./styles/reservation.css" />
+    <link rel="stylesheet" href="./styles/polish.css" />
+    <link rel="stylesheet" href="./styles/search.css" />
+    <link rel="stylesheet" href="./styles/cart.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="shortcut icon"
+      href="./images/logo-medallion-256.webp"
+      type="image/webp"
+    />
+    <title>رزرو نوبت | کافه آرام</title>
+  </head>
+  <body>
+    <!-- FIX: صفحه لودینگ روی این صفحه اصلاً وجود نداشت، برای یکدست
+         شدن تجربه‌ی کاربر با بقیه‌ی صفحات اضافه شد -->
+    <div class="page-loader" id="pageLoader" aria-live="polite">
+      <div class="loader-inner">
+        <img src="./images/logo-medallion-256.webp" alt="" class="loader-logo" />
+        <p class="loader-brand">کافه آرام</p>
+        <div class="loader-track"><div class="loader-fill"></div></div>
+        <p class="loader-tagline">در حال دم کردن...</p>
+      </div>
+    </div>
+
+    <!-- بسته‌ی اصلی صفحه: از نوار ثبت‌نام و نوبار تا آخر فوتر همه داخل
+         همینه، تا نوبار (sticky) بتونه در کل همین محدوده -یعنی تا آخر
+         فوتر- بالا بمونه؛ نوار ثبت‌نام بالای سرش مثل صفحه اصلی با
+         اسکرول رد میشه و بعدش فقط نوبار اصلی می‌چسبه -->
+    <div class="site-body" id="siteBody">
+      <!-- نوار اصلی ناوبری -->
+      <!-- FIX: قبلاً این نوبار فقط شامل لوگو و لینک‌های منو بود؛
+           .navbar-inner، دکمه‌ی تم، دکمه‌ی همبرگر (نسخه موبایل) و
+           لایه‌ی nav-overlay اصلاً وجود نداشتن، برای همین روی موبایل
+           هیچ راهی برای باز کردن منو نبود و دکمه‌ی تغییر تم هم غایب بود -->
+      <nav class="navbar" id="mainNavbar">
+        <div class="navbar-inner">
+          <h1 class="h1-navbar">
+            <a href="index.html" class="navbar-logo-link">
+              <img
+                src="./images/logo-medallion-256.webp"
+                alt="کافه آرام"
+                class="navbar-logo"
+              />
+            </a>
+          </h1>
+          <div class="navbar-actions">
+            <button
+              type="button"
+              class="theme-toggle"
+              aria-label="تغییر حالت روشن/تاریک"
+            >
+              <svg
+                class="theme-icon theme-icon-sun"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                aria-hidden="true"
+              >
+                <circle cx="12" cy="12" r="4" />
+                <path
+                  d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"
+                />
+              </svg>
+              <svg
+                class="theme-icon theme-icon-moon"
+                viewBox="0 0 24 24"
+                fill="currentColor"
+                aria-hidden="true"
+              >
+                <path d="M21 14.5A8.5 8.5 0 1 1 9.5 3 6.5 6.5 0 0 0 21 14.5z" />
+              </svg>
+            </button>
+            <a href="auth.html" class="nav-cta">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4" /><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7" /></svg>
+              <span class="nav-cta-label">ثبت نام/ ورود</span>
+            </a>
+            <button
+              type="button"
+              class="nav-toggle"
+              aria-label="باز کردن منو"
+              aria-expanded="false"
+              aria-controls="mainNav"
+            >
+              <span class="nav-toggle-bar"></span>
+              <span class="nav-toggle-bar"></span>
+              <span class="nav-toggle-bar"></span>
+            </button>
+          </div>
+        </div>
+        <div class="div-nav" id="mainNav">
+          <a href="index.html" class="nav-item">خانه</a>
+          <a href="menu.html" class="nav-item">منو</a>
+          <a href="reservation.html#footer" class="nav-item">تماس با ما</a>
+          <a href="index.html#about" class="nav-item">درباره ما</a>
+        </div>
+        <div class="nav-overlay" id="navOverlay" aria-hidden="true"></div>
+      </nav>
+
+      <!-- بخش اصلی: فرم رزرو نوبت -->
+      <main class="reservation">
+        <div class="reservation-box">
+          <h2 class="reservation-title">رزرو نوبت آنلاین</h2>
+          <p class="reservation-subtitle">
+            میزتون رو از قبل رزرو کنید تا سر وقت آماده باشه.
+          </p>
+
+          <form class="reservation-form">
+            <label class="reservation-label" for="res-name"
+              >نام و نام خانوادگی</label
+            >
+            <input
+              class="reservation-input"
+              type="text"
+              id="res-name"
+              placeholder="مثلاً امیر رضایی"
+              required
+            />
+
+            <label class="reservation-label" for="res-phone"
+              >شماره موبایل</label
+            >
+            <input
+              class="reservation-input"
+              type="tel"
+              id="res-phone"
+              inputmode="tel"
+              autocomplete="tel"
+              placeholder="09123456789"
+              required
+            />
+
+            <div class="reservation-row">
+              <div class="reservation-field">
+                <label class="reservation-label" for="res-date">تاریخ</label>
+                <input
+                  class="reservation-input"
+                  type="date"
+                  id="res-date"
+                  required
+                />
+              </div>
+              <div class="reservation-field">
+                <label class="reservation-label" for="res-time">ساعت</label>
+                <input
+                  class="reservation-input"
+                  type="time"
+                  id="res-time"
+                  required
+                />
+              </div>
+            </div>
+
+            <label class="reservation-label" for="res-guests"
+              >تعداد نفرات</label
+            >
+            <input
+              class="reservation-input"
+              type="number"
+              id="res-guests"
+              min="1"
+              max="20"
+              placeholder="مثلاً ۲"
+              required
+            />
+
+            <label class="reservation-label" for="res-note"
+              >توضیحات (اختیاری)</label
+            >
+            <textarea
+              class="reservation-input reservation-textarea"
+              id="res-note"
+              rows="3"
+              placeholder="مثلاً میز کنار پنجره ترجیح دارم"
+            ></textarea>
+
+            <button
+              type="submit"
+              class="button button-yellow reservation-submit"
+            >
+              ثبت رزرو
+            </button>
+          </form>
+        </div>
+      </main>
+
+      <!-- فوتر: تماس با ما -->
+      <footer class="contact" id="footer">
+        <h2 class="section-title1">تماس با ما</h2>
+        <div class="contact-content">
+          <!-- کارت: آدرس -->
+          <div class="contact-card">
+            <div class="contact-icon">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+              >
+                <path d="M12 22s7-6.5 7-12a7 7 0 1 0-14 0c0 5.5 7 12 7 12z" />
+                <circle cx="12" cy="10" r="2.5" />
+              </svg>
+            </div>
+            <h3 class="contact-card-title">آدرس</h3>
+            <p>تهران، خیابان ولیعصر، نبش کوچه بهار</p>
+          </div>
+
+          <!-- کارت: تلفن -->
+          <div class="contact-card">
+            <div class="contact-icon">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+              >
+                <path
+                  d="M4 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L14 13l5 2v4a2 2 0 0 1-2 2C9.5 21 3 14.5 3 6a2 2 0 0 1 1-2z"
+                />
+              </svg>
+            </div>
+            <h3 class="contact-card-title">تلفن</h3>
+            <p>۰۲۱-۱۲۳۴۵۶۷۸</p>
+          </div>
+
+          <!-- کارت: ساعت کار -->
+          <div class="contact-card">
+            <div class="contact-icon">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+              >
+                <circle cx="12" cy="12" r="9" />
+                <path d="M12 7v5l4 2" />
+              </svg>
+            </div>
+            <h3 class="contact-card-title">ساعت کار</h3>
+            <p>هر روز ۶ صبح تا ۱۲ شب</p>
+          </div>
+        </div>
+
+        <!-- کِردیت پایین فوتر: لوگو + لینک‌های منو + متن حقوق -->
+        <div class="footer-credits">
+          <img
+            src="./images/logo-medallion-256.webp"
+            alt="کافه آرام"
+            class="footer-logo"
+          />
+
+          <ul class="footer-links">
+            <li><a href="index.html">خانه</a></li>
+            <li><a href="menu.html">منو</a></li>
+            <li><a href="index.html#reviews">نظرات</a></li>
+            <li><a href="index.html#about">درباره ما</a></li>
+            <li><a href="index.html#footer">تماس با ما</a></li>
+          </ul>
+
+          <p class="footer-copyright">
+            © کافه آرام ۱۴۰۵. تمامی حقوق محفوظ است.
+          </p>
+          <p class="footer-tagline">طعم حقیقی قهوه را آرام تجربه کنید.</p>
+        </div>
+      </footer>
+    </div>
+
+    <!-- دکمه شناور برگشت به بالای صفحه -->
+    <a href="#siteBody" class="float" aria-label="برگشت به بالا"
+      ><img
+        src="./images/arrow_upward_24dp_1F1F1F_FILL0_wght400_GRAD0_opsz24.svg"
+        alt=""
+    /></a>
+
+    <script src="./scripts/animations.js"></script>
+    <script src="./scripts/search.js"></script>
+    <script src="./scripts/nav-user.js"></script>
+    <script src="./scripts/cart.js"></script>
+  </body>
+</html>

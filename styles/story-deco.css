@@ -1,0 +1,426 @@
+/* =====================================================================
+   دکور تزئینی «درباره ما» و «نظرات مشتریان»
+   موضوع: نظر و تجربه مشتری در کافه (لامپ ایده، مداد، حباب نظر، ستاره،
+   قلب، نقل‌قول) + دانه قهوه. خط‌های ظریف کاراملی، پشت محتوا، فقط transform/opacity.
+   ===================================================================== */
+
+.story {
+  --s-ease: cubic-bezier(0.16, 1, 0.3, 1);
+  position: relative;
+  isolation: isolate;
+  overflow: hidden; /* دکورها هرگز اسکرول افقی نسازند */
+}
+
+.story > .about,
+.story > .reviews {
+  position: relative;
+  z-index: 1;
+}
+
+.story-deco {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  color: var(--caramel-light, #efb769);
+}
+
+.sd {
+  position: absolute;
+  width: var(--s, 4.6rem);
+  height: var(--s, 4.6rem);
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0;
+  animation:
+    sd-in 300ms var(--s-ease) forwards,
+    var(--anim, sd-drift) var(--dur, 9s) ease-in-out var(--delay, 0s) infinite
+      alternate;
+  animation-play-state: paused;
+  will-change: transform;
+}
+
+.story.is-live .sd,
+.story.is-live .sd .rays {
+  animation-play-state: running;
+}
+
+.sd-bean use {
+  fill: rgba(239, 183, 105, 0.07);
+}
+.sd-bulb {
+  --o: 0.42;
+  --anim: sd-drift;
+}
+.sd-pencil {
+  --o: 0.4;
+  --anim: sd-write;
+}
+.sd-bubble {
+  --o: 0.34;
+}
+.sd-heart {
+  --o: 0.36;
+  --anim: sd-rise;
+}
+.sd-star {
+  --o: 0.5;
+  --s: 2.2rem;
+  --anim: sd-twinkle;
+  stroke-width: 1.8;
+}
+.sd-quote {
+  --o: 0.34;
+}
+.sd-bean {
+  --o: 0.4;
+}
+
+/* پرتوهای لامپ: تپش نرم با شفافیت (علاوه بر حرکت، شکل ثابت هم دیده می‌شود) */
+.sd-bulb .rays {
+  animation: sd-glow 3s ease-in-out infinite alternate;
+  animation-play-state: paused;
+}
+
+/* --- چیدمان: حاشیه چپ --- */
+.b1 {
+  --s: 5.2rem;
+  --dur: 10s;
+  top: 3%;
+  left: 1%;
+}
+.s1 {
+  top: 17%;
+  left: 4%;
+  --dur: 4s;
+}
+.p1 {
+  --s: 5rem;
+  --dur: 5s;
+  --r: -8deg;
+  top: 27%;
+  left: 1%;
+}
+.n1 {
+  --s: 3.4rem;
+  --r: 30deg;
+  --dur: 11s;
+  top: 46%;
+  left: 3%;
+}
+.c1 {
+  --s: 5rem;
+  --dur: 12s;
+  --delay: -3s;
+  top: 58%;
+  left: 1%;
+}
+.h1 {
+  --s: 3.8rem;
+  --dur: 7s;
+  --delay: -2s;
+  top: 78%;
+  left: 2%;
+}
+.s2 {
+  top: 92%;
+  left: 5%;
+  --dur: 5s;
+  --delay: -2s;
+}
+/* --- حاشیه راست --- */
+.q1 {
+  --s: 4.6rem;
+  --dur: 11s;
+  top: 5%;
+  right: 1%;
+}
+.n2 {
+  --s: 3.6rem;
+  --r: -40deg;
+  --dur: 9s;
+  --delay: -4s;
+  top: 20%;
+  right: 3%;
+}
+.s3 {
+  top: 36%;
+  right: 5%;
+  --dur: 4.5s;
+  --delay: -1s;
+}
+.p2 {
+  --s: 5rem;
+  --dur: 6s;
+  --r: 12deg;
+  --delay: -2s;
+  top: 50%;
+  right: 1%;
+}
+.b2 {
+  --s: 5rem;
+  --dur: 11s;
+  --delay: -5s;
+  top: 66%;
+  right: 1%;
+}
+.n3 {
+  --s: 3rem;
+  --r: 70deg;
+  --dur: 10s;
+  --delay: -6s;
+  top: 83%;
+  right: 4%;
+}
+.h2 {
+  --s: 3.4rem;
+  --dur: 8s;
+  --delay: -5s;
+  top: 93%;
+  right: 1.5%;
+}
+
+/* --- نوار بین «درباره ما» و «نظرات» (کوچک و کم‌رنگ) --- */
+.gap {
+  --o: 0.3;
+  --s: 1.8rem;
+}
+.s6 {
+  top: 55%;
+  left: 22%;
+  --dur: 4s;
+}
+.n7 {
+  --s: 2.6rem;
+  --r: 20deg;
+  top: 53%;
+  left: 40%;
+  --dur: 10s;
+}
+.s7 {
+  top: 56%;
+  right: 25%;
+  --dur: 5s;
+  --delay: -2s;
+}
+.n8 {
+  --s: 2.4rem;
+  --r: -35deg;
+  top: 52%;
+  right: 42%;
+  --dur: 11s;
+  --delay: -3s;
+}
+
+/* --- فقط صفحه‌های عریض: ردیف دوم دورتر از محتوا --- */
+.far {
+  display: none;
+}
+
+@media (min-width: 1700px) {
+  .far {
+    display: block;
+  }
+  .n4 {
+    --s: 4rem;
+    --r: 25deg;
+    --dur: 10s;
+    top: 12%;
+    left: 9%;
+  }
+  .c2 {
+    --s: 5.4rem;
+    --dur: 12s;
+    --delay: -4s;
+    top: 38%;
+    left: 8%;
+  }
+  .s4 {
+    top: 66%;
+    left: 11%;
+    --dur: 5s;
+    --delay: -1s;
+  }
+  .n5 {
+    --s: 3.4rem;
+    --r: -60deg;
+    --dur: 9s;
+    --delay: -2s;
+    top: 84%;
+    left: 10%;
+  }
+  .h3 {
+    --s: 4.2rem;
+    --dur: 8s;
+    --delay: -3s;
+    top: 10%;
+    right: 9%;
+  }
+  .n6 {
+    --s: 3.8rem;
+    --r: 50deg;
+    --dur: 11s;
+    --delay: -5s;
+    top: 32%;
+    right: 11%;
+  }
+  .b3 {
+    --s: 5.6rem;
+    --dur: 12s;
+    --delay: -6s;
+    top: 56%;
+    right: 8%;
+  }
+  .s5 {
+    top: 74%;
+    right: 12%;
+    --dur: 4.5s;
+    --delay: -2s;
+  }
+  .q2 {
+    --s: 4.8rem;
+    --dur: 11s;
+    --delay: -1s;
+    top: 88%;
+    right: 9%;
+  }
+}
+
+/* --- صفحه‌های باریک‌تر از محتوا: فقط چند المان کوچک در لبه‌ها --- */
+@media (max-width: 1299px) {
+  .sd {
+    --s: 3.4rem;
+  }
+  .sd-star {
+    --s: 1.8rem;
+  }
+  .p1,
+  .c1,
+  .p2,
+  .b2,
+  .q1,
+  .h1,
+  .h2,
+  .n3,
+  .s2 {
+    display: none;
+  }
+}
+
+@media (max-width: 767px) {
+  .sd {
+    opacity: 0;
+  }
+  .b1 {
+    --s: 3.4rem;
+    top: 1%;
+    left: 1%;
+  }
+  .q1 {
+    --s: 3.2rem;
+    top: 1%;
+    right: 1%;
+  }
+  .n1 {
+    --s: 2.4rem;
+    top: 44%;
+    left: 2%;
+  }
+  .n2 {
+    --s: 2.4rem;
+    top: 42%;
+    right: 2%;
+  }
+  .s1,
+  .s3,
+  .s6,
+  .s7,
+  .n7,
+  .n8 {
+    display: none;
+  }
+  .n3 {
+    display: block;
+    --s: 2.4rem;
+    top: 94%;
+    right: 3%;
+  }
+  .h2 {
+    display: block;
+    --s: 2.6rem;
+    top: 96%;
+    left: 3%;
+    right: auto;
+  }
+}
+
+/* --- حرکت‌ها: فقط transform و opacity --- */
+@keyframes sd-in {
+  to {
+    opacity: var(--o, 0.4);
+  }
+}
+
+@keyframes sd-drift {
+  from {
+    transform: translateY(0) rotate(var(--r, 0deg));
+  }
+  to {
+    transform: translateY(-1.2rem) rotate(calc(var(--r, 0deg) + 5deg));
+  }
+}
+
+@keyframes sd-write {
+  from {
+    transform: translate(0, 0) rotate(calc(var(--r, 0deg) - 3deg));
+  }
+  to {
+    transform: translate(0.6rem, -0.3rem) rotate(calc(var(--r, 0deg) + 4deg));
+  }
+}
+
+@keyframes sd-rise {
+  from {
+    transform: translateY(0.6rem) scale(0.95);
+  }
+  to {
+    transform: translateY(-1.4rem) scale(1.05);
+  }
+}
+
+@keyframes sd-twinkle {
+  from {
+    transform: scale(0.8) rotate(0deg);
+    opacity: 0.18;
+  }
+  to {
+    transform: scale(1.15) rotate(20deg);
+    opacity: var(--o, 0.5);
+  }
+}
+
+@keyframes sd-glow {
+  from {
+    opacity: 0.25;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* --- کاهش حرکت: همه ثابت، معنا هم با شکل ثابت منتقل می‌شود --- */
+@media (prefers-reduced-motion: reduce) {
+  .sd,
+  .sd-bulb .rays {
+    animation: none;
+    opacity: var(--o, 0.4);
+    transform: rotate(var(--r, 0deg));
+  }
+  .sd-bulb .rays {
+    opacity: 1;
+    transform: none;
+  }
+}

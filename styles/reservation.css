@@ -1,0 +1,269 @@
+/******************* صفحه رزرو نوبت *********************/
+
+.reservation {
+  min-height: 70vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--brown1);
+  padding: 4rem 2rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.reservation::before {
+  content: "";
+  --tile: 350px;
+  position: absolute;
+  top: calc(-1 * var(--tile));
+  left: calc(-1 * var(--tile));
+  right: 0;
+  bottom: 0;
+  background:
+    linear-gradient(135deg, rgba(190, 119, 38, 0.08), transparent 50%),
+    url("../images/pattern.webp");
+  background-size: 350px;
+  opacity: 0.15;
+  pointer-events: none;
+  will-change: transform;
+  animation: patternSlide 50s linear infinite;
+}
+
+.reservation-box {
+  width: 100%;
+  max-width: 46rem;
+  background-color: var(--white);
+  border-radius: 2rem;
+  border: solid var(--brown2);
+  padding: 2.5rem;
+  box-sizing: border-box;
+  opacity: 0;
+  transform: translateY(2.5rem) scale(0.97);
+  animation: reservationBoxRise 0.6s 0.1s cubic-bezier(0.22, 1, 0.36, 1)
+    forwards;
+  box-shadow: var(--shadow-lift);
+  position: relative;
+  z-index: 1;
+}
+
+.reservation-title {
+  color: var(--brown1);
+  text-align: center;
+  font-size: 2.4rem;
+  margin: 0 0 0.8rem;
+  opacity: 0;
+  transform: translateY(1.2rem);
+  animation: reservationFieldRise 0.5s 0.22s cubic-bezier(0.22, 1, 0.36, 1)
+    forwards;
+}
+
+.reservation-subtitle {
+  color: var(--brown3);
+  text-align: center;
+  font-size: 1.4rem;
+  margin: 0 0 2rem;
+  opacity: 0;
+  transform: translateY(1.2rem);
+  animation: reservationFieldRise 0.5s 0.28s cubic-bezier(0.22, 1, 0.36, 1)
+    forwards;
+}
+
+.reservation-form {
+  display: flex;
+  flex-direction: column;
+}
+
+.reservation-form > *:not(.reservation-row):not(.reservation-submit) {
+  opacity: 0;
+  transform: translateY(1.2rem);
+  animation: reservationFieldRise 0.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.reservation-form > *:nth-child(1) {
+  animation-delay: 0.34s;
+}
+.reservation-form > *:nth-child(2) {
+  animation-delay: 0.4s;
+}
+.reservation-form > *:nth-child(3) {
+  animation-delay: 0.46s;
+}
+/* FIX: قبلاً برای فرزند ۴ (اینپوت شماره موبایل) هیچ delay ای تعریف
+   نشده بود، پس این فیلد بدون فاصله زمانی، همون لحظه‌ی لود صفحه ظاهر
+   می‌شد؛ delay اضافه شد تا با ترتیب بقیه فیلدها هماهنگ باشه */
+.reservation-form > *:nth-child(4) {
+  animation-delay: 0.52s;
+}
+.reservation-form > *:nth-child(6) {
+  animation-delay: 0.64s;
+}
+.reservation-form > *:nth-child(7) {
+  animation-delay: 0.7s;
+}
+/* FIX: لیبل و تکست‌اریای «توضیحات» (فرزند ۸ و ۹) هم قبلاً بدون delay
+   بودن و بلافاصله موقع لود صفحه ظاهر می‌شدن، به‌جای اینکه آخر از همه
+   و به‌ترتیب وارد بشن؛ این دو خط اون رو درست می‌کنه */
+.reservation-form > *:nth-child(8) {
+  animation-delay: 0.76s;
+}
+.reservation-form > *:nth-child(9) {
+  animation-delay: 0.82s;
+}
+
+.reservation-row {
+  display: flex;
+  gap: 1.5rem;
+  opacity: 0;
+  transform: translateY(1.2rem);
+  /* FIX: delay از 0.46s (که با فرزند ۳ برخورد داشت) به 0.58s تغییر
+     کرد تا بین فیلد شماره موبایل (0.52s) و فیلد تعداد نفرات (0.64s)
+     به‌ترتیب قرار بگیره */
+  animation: reservationFieldRise 0.5s 0.58s cubic-bezier(0.22, 1, 0.36, 1)
+    forwards;
+}
+
+.reservation-field {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.reservation-label {
+  color: var(--brown1);
+  font-size: 1.4rem;
+  margin-bottom: 0.5rem;
+}
+
+.reservation-input {
+  font-family: inherit;
+  font-size: 1.5rem;
+  padding: 1rem 1.2rem;
+  margin-bottom: 1.5rem;
+  border: solid var(--brown3);
+  border-radius: 1rem;
+  background-color: var(--white);
+  color: var(--brown1);
+  outline: none;
+  transition:
+    border-color 0.25s ease,
+    box-shadow 0.25s ease,
+    transform 0.25s ease;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.reservation-input:focus {
+  border-color: var(--brown2);
+  box-shadow: 0 0 0 0.3rem rgba(190, 119, 38, 0.2);
+  transform: translateY(-0.1rem);
+}
+
+.reservation-input::placeholder {
+  color: var(--brown3);
+  opacity: 0.7;
+}
+
+.reservation-textarea {
+  resize: vertical;
+  font-family: inherit;
+  min-height: 8rem;
+}
+
+.reservation-field .reservation-input {
+  margin-bottom: 1.5rem;
+}
+
+.reservation-submit {
+  position: static;
+  transform: none;
+  opacity: 0;
+  width: 100%;
+  border: none;
+  font-size: 1.7rem;
+  cursor: pointer;
+  /* FIX: delay از 0.64s (که با ردیف تاریخ/ساعت برخورد داشت) به 0.9s
+     تغییر کرد تا بعد از همه‌ی فیلدها -از جمله فیلدهای تازه اصلاح‌شده-
+     ظاهر بشه */
+  animation: reservationSubmitRise 0.5s 0.9s cubic-bezier(0.22, 1, 0.36, 1)
+    forwards;
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease,
+    background-color 0.3s ease;
+}
+
+.reservation-submit:hover {
+  transform: translateY(-0.2rem);
+  box-shadow: var(--shadow-lift), var(--glow);
+}
+
+@media (max-width: 480px) {
+  .reservation-box {
+    padding: 2rem 1.5rem;
+  }
+
+  .reservation-row {
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .reservation-title {
+    font-size: 2rem;
+  }
+}
+
+@keyframes reservationBoxRise {
+  from {
+    opacity: 0;
+    transform: translateY(2.5rem) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes reservationFieldRise {
+  from {
+    opacity: 0;
+    transform: translateY(1.2rem);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes reservationSubmitRise {
+  from {
+    opacity: 0;
+    transform: translateY(1.2rem);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes menuPatternShift {
+  from {
+    background-position: 0 0;
+  }
+  to {
+    background-position: 350px 350px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reservation::before,
+  .reservation-box,
+  .reservation-title,
+  .reservation-subtitle,
+  .reservation-form > *,
+  .reservation-row,
+  .reservation-submit {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}

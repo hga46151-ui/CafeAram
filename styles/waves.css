@@ -1,0 +1,108 @@
+/* =====================================================================
+   کادرهای موجی: رنگ درخشان‌تر + حرکت آرام موج
+   فقط transform انیمیت می‌شود (روی GPU) و بیرون از دید متوقف می‌شود.
+   ===================================================================== */
+
+/* پهنای یک دوره‌ی موج؛ حرکت دقیقاً یک دوره = حلقه‌ی بی‌درز */
+:root {
+  --wave-period: 60rem;
+}
+
+/* ---------- زمینه‌ی بخش‌های «درباره ما» و «نظرات» ---------- */
+.site-body {
+  background:
+    radial-gradient(
+      60rem 40rem at 85% 62%,
+      rgba(239, 183, 105, 0.16),
+      transparent 70%
+    ),
+    radial-gradient(
+      50rem 36rem at 10% 78%,
+      rgba(190, 119, 38, 0.18),
+      transparent 70%
+    ),
+    linear-gradient(180deg, #70461f 0%, #5f3a1b 55%, #6e4420 100%);
+}
+[data-theme="dark"] .site-body {
+  background: linear-gradient(180deg, #2c1a0d 0%, #22140a 100%);
+}
+
+/* ---------- موج گالری ---------- */
+.header .gallery::before {
+  left: calc(-1 * var(--wave-period));
+  right: calc(-1 * var(--wave-period));
+  background:
+    radial-gradient(
+      90rem 30rem at 50% 0%,
+      rgba(255, 214, 150, 0.22),
+      transparent 70%
+    ),
+    linear-gradient(180deg, #a56c38 0%, #8c5a31 45%, #7a4d2b 75%, #9a6232 100%);
+  will-change: transform;
+  animation: waveFlow 16s linear infinite;
+}
+[data-theme="dark"] .header .gallery::before {
+  background: linear-gradient(180deg, #34200f 0%, #261709 60%, #321e0e 100%);
+}
+
+/* ---------- موج بالای بخش تماس ---------- */
+.contact {
+  background: linear-gradient(180deg, #bd7424 0%, #9a5f1d 45%, #7d4c18 100%);
+}
+.contact::before {
+  left: calc(-1 * var(--wave-period));
+  right: calc(-1 * var(--wave-period));
+  background-color: #bd7424;
+  will-change: transform;
+  animation: waveFlow 20s linear infinite reverse;
+}
+[data-theme="dark"] .contact {
+  background: linear-gradient(180deg, #3a2312, #1b100a);
+}
+[data-theme="dark"] .contact::before {
+  background-color: #3a2312;
+}
+
+/* ---------- درخشش ملایم لبه‌ی کارت‌های بخش‌های موجی ---------- */
+.review-card,
+.contact-card {
+  transition:
+    transform 0.35s ease,
+    box-shadow 0.35s ease,
+    border-color 0.35s ease;
+}
+.review-card:hover,
+.contact-card:hover {
+  transform: translateY(-0.4rem);
+  border-color: rgba(239, 183, 105, 0.8);
+  box-shadow: 0 1.2rem 2.8rem rgba(0, 0, 0, 0.28),
+    0 0 1.8rem rgba(239, 183, 105, 0.28);
+}
+
+/* ---------- خط درخشان زیر عنوان‌ها (سبک، فقط transform) ---------- */
+@keyframes waveFlow {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(var(--wave-period), 0, 0);
+  }
+}
+
+/* وقتی بخش دیده نمی‌شود انیمیشن خاموش است */
+.is-offscreen::before {
+  animation-play-state: paused !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .header .gallery::before,
+  .contact::before {
+    animation: none !important;
+    transform: none;
+  }
+}
+
+/* موج متحرک از دو طرف بیرون می‌زند؛ سرریز افقی را ببر */
+.contact {
+  overflow-x: clip;
+}

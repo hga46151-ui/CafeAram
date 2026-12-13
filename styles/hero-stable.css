@@ -1,0 +1,62 @@
+/* =====================================================================
+   هیرو: حذف پرش و لرزش (به‌خصوص در تم تاریک و روی سیستم‌های ضعیف)
+   - انیمیشن فیلتر (repaint سنگین) حذف شد؛ فقط transform/opacity انیمیت می‌شود
+   - متن هیرو با translate(-50%,-50%) وسط‌چین نمی‌شد (پیکسل نیم‌دار = لرزش)؛
+     حالا با margin:auto وسط‌چین است و فقط translateY انیمیت می‌شود
+   - هر دو لایه روی لایه‌ی GPU جدا می‌روند
+   ===================================================================== */
+.hero-media {
+  contain: paint;
+  transform: translateZ(0);
+}
+.hero-media img {
+  backface-visibility: hidden;
+  will-change: transform;
+  filter: brightness(0.9);
+  animation:
+    heroZoomStable 1.4s cubic-bezier(0.22, 1, 0.36, 1) both,
+    heroKenBurns 26s 1.4s ease-in-out infinite alternate;
+}
+.hero .message {
+  top: 0;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  margin: auto;
+  width: 90%;
+  height: fit-content;
+  transform: none;
+  backface-visibility: hidden;
+  will-change: transform, opacity;
+  animation: heroMsgRise 0.8s 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.hero .message::after {
+  transform: translateZ(0);
+}
+
+@keyframes heroZoomStable {
+  from {
+    transform: scale(1.1);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+@keyframes heroMsgRise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 2.2rem, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-media img,
+  .hero .message {
+    animation: none !important;
+    opacity: 1;
+    transform: none;
+  }
+}

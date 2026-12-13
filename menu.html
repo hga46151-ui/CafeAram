@@ -1,0 +1,683 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+  <head>
+    <!-- تنظیمات اولیه صفحه -->
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script>
+      (function () {
+        var saved = localStorage.getItem("cafe-arameh-theme");
+        if (saved === "dark" || saved === "light") {
+          document.documentElement.setAttribute("data-theme", saved);
+        } else if (window.matchMedia("(prefers-color-scheme: dark)").matches) {
+          document.documentElement.setAttribute("data-theme", "dark");
+        }
+      })();
+    </script>
+    <link rel="stylesheet" href="./styles/normalize.css" />
+    <link rel="stylesheet" href="./styles/style.css" />
+    <link rel="stylesheet" href="./styles/menu.css" />
+    <link rel="stylesheet" href="./styles/polish.css" />
+    <link rel="stylesheet" href="./styles/search.css" />
+    <link rel="stylesheet" href="./styles/cart.css" />
+    <link rel="stylesheet" href="./styles/menu-sidebar.css" />
+    <link rel="stylesheet" href="./styles/pour.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="shortcut icon"
+      href="./images/logo-medallion-256.webp"
+      type="image/webp"
+    />
+    <title>منو | کافه آرام</title>
+  </head>
+  <body>
+    <div class="page-loader" id="pageLoader" aria-live="polite">
+      <div class="loader-inner">
+        <img
+          src="./images/logo-medallion-256.webp"
+          alt=""
+          class="loader-logo"
+        />
+        <p class="loader-brand">کافه آرام</p>
+        <div class="loader-track"><div class="loader-fill"></div></div>
+        <p class="loader-tagline">در حال دم کردن...</p>
+      </div>
+    </div>
+
+    <!-- بسته‌ی اصلی صفحه: از نوبار تا آخر فوتر همه داخل همینه، تا
+         نوبار (sticky) بتونه در کل همین محدوده -یعنی تا آخر فوتر- بالا بمونه -->
+    <div class="site-body" id="siteBody">
+      <!-- نوار اصلی ناوبری -->
+      <nav class="navbar" id="mainNavbar">
+        <div class="navbar-inner">
+          <h1 class="h1-navbar">
+            <a href="index.html" class="navbar-logo-link">
+              <img
+                src="./images/logo-medallion-256.webp"
+                alt="کافه آرام"
+                class="navbar-logo"
+              />
+            </a>
+          </h1>
+          <div class="navbar-actions">
+            <button
+              type="button"
+              class="theme-toggle"
+              aria-label="تغییر حالت روشن/تاریک"
+            >
+              <svg
+                class="theme-icon theme-icon-sun"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                aria-hidden="true"
+              >
+                <circle cx="12" cy="12" r="4" />
+                <path
+                  d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"
+                />
+              </svg>
+              <svg
+                class="theme-icon theme-icon-moon"
+                viewBox="0 0 24 24"
+                fill="currentColor"
+                aria-hidden="true"
+              >
+                <path d="M21 14.5A8.5 8.5 0 1 1 9.5 3 6.5 6.5 0 0 0 21 14.5z" />
+              </svg>
+            </button>
+            <a href="auth.html" class="nav-cta">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <circle cx="12" cy="8" r="4" />
+                <path d="M4 21c0-4 3.6-7 8-7s8 3 8 7" />
+              </svg>
+              <span class="nav-cta-label">ثبت نام/ ورود</span>
+            </a>
+            <button
+              type="button"
+              class="nav-toggle"
+              aria-label="باز کردن منو"
+              aria-expanded="false"
+              aria-controls="mainNav"
+            >
+              <span class="nav-toggle-bar"></span>
+              <span class="nav-toggle-bar"></span>
+              <span class="nav-toggle-bar"></span>
+            </button>
+          </div>
+        </div>
+        <div class="div-nav" id="mainNav">
+          <a href="index.html" class="nav-item">خانه</a>
+          <a href="menu.html" class="nav-item" aria-current="page">منو</a>
+          <a href="index.html#reviews" class="nav-item">نظرات</a>
+          <a href="#footer" class="nav-item">تماس با ما</a>
+        </div>
+        <div class="nav-overlay" id="navOverlay" aria-hidden="true"></div>
+      </nav>
+
+      <!-- بخش اصلی: منو -->
+      <main>
+        <section class="menu" id="menu">
+          <!-- هدر بخش منو -->
+          <div class="menu-hero">
+            <svg
+              class="menu-hero-icon"
+              viewBox="0 0 100 60"
+              xmlns="http://www.w3.org/2000/svg"
+              aria-hidden="true"
+            >
+              <path
+                d="M38 46 C35 42 41 40 38 36 C35 32 41 30 38 26"
+                fill="none"
+                stroke="var(--brown1)"
+                stroke-width="3"
+                stroke-linecap="round"
+                opacity="0.8"
+              />
+              <path
+                d="M50 48 C47 44 53 42 50 38 C47 34 53 32 50 28 C47 24 53 22 50 18"
+                fill="none"
+                stroke="var(--brown1)"
+                stroke-width="3"
+                stroke-linecap="round"
+              />
+              <path
+                d="M62 46 C59 42 65 40 62 36 C59 32 65 30 62 26"
+                fill="none"
+                stroke="var(--brown1)"
+                stroke-width="3"
+                stroke-linecap="round"
+                opacity="0.8"
+              />
+            </svg>
+            <p class="menu-eyebrow">طعم‌هایی که آروم می‌کنن</p>
+            <h1 class="menu-tex">منو <span class="brown">کافه </span>آرام</h1>
+            <p class="menu-subtitle">
+              از اولین جرعه‌ی قهوه تا آخرین لقمه‌ی دسر، هرچی که دوست دارید
+              اینجاست.
+            </p>
+          </div>
+
+          <!-- سایدبار دسته‌بندی منو -->
+          <div class="menu-layout">
+            <aside class="menu-sidebar" aria-label="دسته‌بندی منو">
+              <div class="menu-sidebar-heading">
+                <span class="menu-sidebar-eyebrow">MENU CATEGORIES</span>
+                <h2 class="menu-sidebar-title">دسته‌بندی منو</h2>
+                <span class="menu-sidebar-rule" aria-hidden="true"></span>
+              </div>
+
+              <nav class="menu-sidebar-nav" aria-label="انتخاب دسته‌بندی محصولات">
+                <a class="menu-sidebar-link" href="#category-breakfast" data-category="category-breakfast">
+                  <span class="menu-sidebar-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M3.5 13.2h17a7.8 7.8 0 0 1-7.8 7.1h-1.4a7.8 7.8 0 0 1-7.8-7.1Z"/>
+                      <path d="M5 10.5c1.2-2.2 3.5-3.5 7-3.5s5.8 1.3 7 3.5"/>
+                      <path d="M9.3 4.8c.8-.9 1.8-.9 2.6 0 .8.9 1.8.9 2.6 0"/>
+                    </svg>
+                  </span>
+                  <span class="menu-sidebar-label">صبحانه</span>
+                  <span class="menu-sidebar-arrow" aria-hidden="true">‹</span>
+                </a>
+
+                <a class="menu-sidebar-link" href="#category-dessert" data-category="category-dessert">
+                  <span class="menu-sidebar-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M4 18.5h16L17.6 9H6.4L4 18.5Z"/>
+                      <path d="M6.4 9c.4-2.2 1.9-3.6 3.7-3.6.8-1.8 3.2-1.8 4 0 1.8 0 3.1 1.4 3.5 3.6"/>
+                      <path d="M7.2 13h9.6M8 16h8"/>
+                    </svg>
+                  </span>
+                  <span class="menu-sidebar-label">دسر</span>
+                  <span class="menu-sidebar-arrow" aria-hidden="true">‹</span>
+                </a>
+
+                <a class="menu-sidebar-link" href="#category-cold" data-category="category-cold">
+                  <span class="menu-sidebar-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M6.5 7.5h11l-1 13h-9l-1-13Z"/>
+                      <path d="M8 4.5 10 7.5M14 4.5l2 3M9 11.5l2 2 2-2 2 2"/>
+                      <path d="M9 17h6"/>
+                    </svg>
+                  </span>
+                  <span class="menu-sidebar-label">نوشیدنی سرد</span>
+                  <span class="menu-sidebar-arrow" aria-hidden="true">‹</span>
+                </a>
+
+                <a class="menu-sidebar-link" href="#category-coffee" data-category="category-coffee">
+                  <span class="menu-sidebar-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M4 10h13v6.2A4.8 4.8 0 0 1 12.2 21h-3A5.2 5.2 0 0 1 4 15.8V10Z"/>
+                      <path d="M17 11h1.2a2.8 2.8 0 1 1 0 5.6H17"/>
+                      <path d="M7 6.5c-.8-1 0-1.7.7-2.4M11 6.5c-.8-1 0-1.7.7-2.4M15 6.5c-.8-1 0-1.7.7-2.4"/>
+                    </svg>
+                  </span>
+                  <span class="menu-sidebar-label">قهوه</span>
+                  <span class="menu-sidebar-arrow" aria-hidden="true">‹</span>
+                </a>
+              </nav>
+
+              <div class="menu-sidebar-note">
+                <span class="menu-sidebar-note-mark" aria-hidden="true"></span>
+                <span>با آرامش انتخاب کنید</span>
+              </div>
+            </aside>
+
+            <div class="menu-content">
+          <!-- دسته: قهوه -->
+          <div class="menu-category" id="category-coffee">
+            <h2 class="menu-category-title">قهوه</h2>
+            <div class="menu-items">
+              <figure class="menu-item">
+                <img
+                  loading="lazy"
+                  decoding="async"
+                  src="./images/coffee-category.webp"
+                  alt="قهوه شات"
+                  class="menu-item-image"
+                />
+                <figcaption class="menu-item-text">
+                  <h2>قهوه شات</h2>
+                  <p class="menu-item-price">۱۳۵٬۰۰۰ تومان</p>
+                </figcaption>
+              </figure>
+              <figure class="menu-item">
+                <img
+                  loading="lazy"
+                  decoding="async"
+                  src="./images/espresso.webp"
+                  alt="اسپرسو"
+                  class="menu-item-image"
+                />
+                <figcaption class="menu-item-text">
+                  <h2>اسپرسو</h2>
+                  <p class="menu-item-price">۱۲۰٬۰۰۰ تومان</p>
+                </figcaption>
+              </figure>
+              <figure class="menu-item">
+                <img
+                  loading="lazy"
+                  decoding="async"
+                  src="./images/Amr.webp"
+                  alt="آمریکانو"
+                  class="menu-item-image"
+                />
+                <figcaption class="menu-item-text">
+                  <h2>آمریکانو</h2>
+                  <p class="menu-item-price">۱۹۰٬۰۰۰ تومان</p>
+                </figcaption>
+              </figure>
+              <figure class="menu-item">
+                <img
+                  loading="lazy"
+                  decoding="async"
+                  src="./images/cappuccino.webp"
+                  alt="کاپوچینو"
+                  class="menu-item-image"
+                />
+                <figcaption class="menu-item-text">
+                  <h2>کاپوچینو</h2>
+                  <p class="menu-item-price">۱۶۵٬۰۰۰ تومان</p>
+                </figcaption>
+              </figure>
+              <figure class="menu-item">
+                <img
+                  loading="lazy"
+                  decoding="async"
+                  src="./images/latte.jfif"
+                  alt="لاته"
+                  class="menu-item-image"
+                />
+                <figcaption class="menu-item-text">
+                  <h2>لاته</h2>
+                  <p class="menu-item-price">۱۵۸٬۰۰۰ تومان</p>
+                </figcaption>
+              </figure>
+              <figure class="menu-item">
+                <img
+                  loading="lazy"
+                  decoding="async"
+                  src="./images/matcha.webp"
+                  alt="ماچا"
+                  class="menu-item-image"
+                />
+                <figcaption class="menu-item-text">
+                  <h2>ماچا</h2>
+                  <p class="menu-item-price">۲۸۵٬۰۰۰ تومان</p>
+                </figcaption>
+              </figure>
+            </div>
+          </div>
+
+          <!-- دسته: نوشیدنی سرد -->
+          <div class="menu-category" id="category-cold">
+            <h2 class="menu-category-title">نوشیدنی سرد</h2>
+            <div class="menu-items">
+              <figure class="menu-item">
+                <img
+                  loading="lazy"
+                  decoding="async"
+                  src="./images/iced-latte.webp"
+                  alt="آیس لاته"
+                  class="menu-item-image"
+                />
+                <figcaption class="menu-item-text">
+                  <h2>آیس لاته</h2>
+                  <p class="menu-item-price">۲۳۰٬۰۰۰ تومان</p>
+                </figcaption>
+              </figure>
+              <figure class="menu-item">
+                <img
+                  loading="lazy"
+                  decoding="async"
+                  src="./images/IcyAmr.webp"
+                  alt="آیس آمریکانو"
+                  class="menu-item-image"
+                />
+                <figcaption class="menu-item-text">
+                  <h2>آیس آمریکانو</h2>
+                  <p class="menu-item-price">۲۵۳٬۰۰۰ تومان</p>
+                </figcaption>
+              </figure>
+              <figure class="menu-item">
+                <img
+                  loading="lazy"
+                  decoding="async"
+                  src="./images/mojito.webp"
+                  alt="موهیتو"
+                  class="menu-item-image"
+                />
+                <figcaption class="menu-item-text">
+                  <h2>موهیتو</h2>
+                  <p class="menu-item-price">۱۲۷٬۰۰۰ تومان</p>
+                </figcaption>
+              </figure>
+              <figure class="menu-item">
+                <img
+                  loading="lazy"
+                  decoding="async"
+                  src="./images/ab-portegal.webp"
+                  alt="آب پرتغال"
+                  class="menu-item-image"
+                />
+                <figcaption class="menu-item-text">
+                  <h2>آب پرتغال</h2>
+                  <p class="menu-item-price">۷۸٬۰۰۰ تومان</p>
+                </figcaption>
+              </figure>
+              <figure class="menu-item">
+                <img
+                  loading="lazy"
+                  decoding="async"
+                  src="./images/apple-juice.webp"
+                  alt="آب سیب"
+                  class="menu-item-image"
+                />
+                <figcaption class="menu-item-text">
+                  <h2>آب سیب</h2>
+                  <p class="menu-item-price">۴۰٬۰۰۰ تومان</p>
+                </figcaption>
+              </figure>
+              <figure class="menu-item">
+                <img
+                  loading="lazy"
+                  decoding="async"
+                  src="./images/ab-ta.webp"
+                  alt="آب طالبی"
+                  class="menu-item-image"
+                />
+                <figcaption class="menu-item-text">
+                  <h2>آب طالبی</h2>
+                  <p class="menu-item-price">۵۵٬۰۰۰ تومان</p>
+                </figcaption>
+              </figure>
+            </div>
+          </div>
+
+          <!-- دسته: دسر -->
+          <div class="menu-category" id="category-dessert">
+            <h2 class="menu-category-title">دسر</h2>
+            <div class="menu-items">
+              <figure class="menu-item">
+                <img
+                  loading="lazy"
+                  decoding="async"
+                  src="./images/cheesecake.webp"
+                  alt="چیزکیک"
+                  class="menu-item-image"
+                />
+                <figcaption class="menu-item-text">
+                  <h2>چیزکیک</h2>
+                  <p class="menu-item-price">۱۱۰٬۰۰۰ تومان</p>
+                </figcaption>
+              </figure>
+              <figure class="menu-item">
+                <img
+                  loading="lazy"
+                  decoding="async"
+                  src="./images/brownie.webp"
+                  alt="براونی"
+                  class="menu-item-image"
+                />
+                <figcaption class="menu-item-text">
+                  <h2>براونی</h2>
+                  <p class="menu-item-price">۲۶۷٬۰۰۰ تومان</p>
+                </figcaption>
+              </figure>
+              <figure class="menu-item">
+                <img
+                  loading="lazy"
+                  decoding="async"
+                  src="./images/croissant.webp"
+                  alt="کروسان"
+                  class="menu-item-image"
+                />
+                <figcaption class="menu-item-text">
+                  <h2>کروسان</h2>
+                  <p class="menu-item-price">۱۳۵٬۰۰۰ تومان</p>
+                </figcaption>
+              </figure>
+              <figure class="menu-item">
+                <img
+                  loading="lazy"
+                  decoding="async"
+                  src="./images/tiramisu.webp"
+                  alt="ترامیسو"
+                  class="menu-item-image"
+                />
+                <figcaption class="menu-item-text">
+                  <h2>ترامیسو</h2>
+                  <p class="menu-item-price">۹۵٬۰۰۰ تومان</p>
+                </figcaption>
+              </figure>
+              <figure class="menu-item">
+                <img
+                  loading="lazy"
+                  decoding="async"
+                  src="./images/jelly.webp"
+                  alt="ژله"
+                  class="menu-item-image"
+                />
+                <figcaption class="menu-item-text">
+                  <h2>ژله</h2>
+                  <p class="menu-item-price">۹۵٬۰۰۰ تومان</p>
+                </figcaption>
+              </figure>
+              <figure class="menu-item">
+                <img
+                  loading="lazy"
+                  decoding="async"
+                  src="./images/baklava.webp"
+                  alt="باقلوا"
+                  class="menu-item-image"
+                />
+                <figcaption class="menu-item-text">
+                  <h2>باقلوا</h2>
+                  <p class="menu-item-price">۲۴۵٬۰۰۰ تومان</p>
+                </figcaption>
+              </figure>
+            </div>
+          </div>
+
+          <!-- دسته: صبحانه -->
+          <div class="menu-category" id="category-breakfast">
+            <h2 class="menu-category-title">صبحانه</h2>
+            <div class="menu-items">
+              <figure class="menu-item">
+                <img
+                  loading="lazy"
+                  decoding="async"
+                  src="./images/traditional-breakfast.webp"
+                  alt="صبحانه سنتی"
+                  class="menu-item-image"
+                />
+                <figcaption class="menu-item-text">
+                  <h2>صبحانه سنتی</h2>
+                  <p class="menu-item-price">۳۴۶٬۰۰۰ تومان</p>
+                </figcaption>
+              </figure>
+              <figure class="menu-item">
+                <img
+                  loading="lazy"
+                  decoding="async"
+                  src="./images/continental-breakfast.webp"
+                  alt="صبحانه فرنگی"
+                  class="menu-item-image"
+                />
+                <figcaption class="menu-item-text">
+                  <h2>صبحانه فرنگی</h2>
+                  <p class="menu-item-price">۶۸۵٬۰۰۰ تومان</p>
+                </figcaption>
+              </figure>
+              <figure class="menu-item">
+                <img
+                  loading="lazy"
+                  decoding="async"
+                  src="./images/fried-egg.webp"
+                  alt="نیمرو"
+                  class="menu-item-image"
+                />
+                <figcaption class="menu-item-text">
+                  <h2>نیمرو</h2>
+                  <p class="menu-item-price">۳۶٬۰۰۰ تومان</p>
+                </figcaption>
+              </figure>
+              <figure class="menu-item">
+                <img
+                  loading="lazy"
+                  decoding="async"
+                  src="./images/chicken-omelette.webp"
+                  alt="نیمرو مشتی مرغی"
+                  class="menu-item-image"
+                />
+                <figcaption class="menu-item-text">
+                  <h2>نیمرو مشتی مرغی</h2>
+                  <p class="menu-item-price">۱۳۰٬۰۰۰ تومان</p>
+                </figcaption>
+              </figure>
+              <figure class="menu-item">
+                <img
+                  loading="lazy"
+                  decoding="async"
+                  src="./images/omelette.jfif"
+                  alt="املت مشتی"
+                  class="menu-item-image"
+                />
+                <figcaption class="menu-item-text">
+                  <h2>املت مشتی</h2>
+                  <p class="menu-item-price">۱۱۵٬۰۰۰ تومان</p>
+                </figcaption>
+              </figure>
+              <figure class="menu-item">
+                <img
+                  loading="lazy"
+                  decoding="async"
+                  src="./images/italian-breakfast.webp"
+                  alt="صبحانه ایتالیایی"
+                  class="menu-item-image"
+                />
+                <figcaption class="menu-item-text">
+                  <h2>صبحانه ایتالیایی</h2>
+                  <p class="menu-item-price">۴۳۵٬۰۰۰ تومان</p>
+                </figcaption>
+              </figure>
+            </div>
+          </div>
+          </div>
+          </div>
+        </section>
+      </main>
+
+      <!-- فوتر: تماس با ما -->
+      <footer class="contact" id="footer">
+        <h2 class="section-title1">تماس با ما</h2>
+        <div class="contact-content">
+          <!-- کارت: آدرس -->
+          <div class="contact-card">
+            <div class="contact-icon">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+              >
+                <path d="M12 22s7-6.5 7-12a7 7 0 1 0-14 0c0 5.5 7 12 7 12z" />
+                <circle cx="12" cy="10" r="2.5" />
+              </svg>
+            </div>
+            <h3 class="contact-card-title">آدرس</h3>
+            <p>تهران، خیابان ولیعصر، نبش کوچه بهار</p>
+          </div>
+
+          <!-- کارت: تلفن -->
+          <div class="contact-card">
+            <div class="contact-icon">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+              >
+                <path
+                  d="M4 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L14 13l5 2v4a2 2 0 0 1-2 2C9.5 21 3 14.5 3 6a2 2 0 0 1 1-2z"
+                />
+              </svg>
+            </div>
+            <h3 class="contact-card-title">تلفن</h3>
+            <p>۰۲۱-۱۲۳۴۵۶۷۸</p>
+          </div>
+
+          <!-- کارت: ساعت کار -->
+          <div class="contact-card">
+            <div class="contact-icon">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+              >
+                <circle cx="12" cy="12" r="9" />
+                <path d="M12 7v5l4 2" />
+              </svg>
+            </div>
+            <h3 class="contact-card-title">ساعت کار</h3>
+            <p>هر روز ۶ صبح تا ۱۲ شب</p>
+          </div>
+        </div>
+
+        <!-- کِردیت پایین فوتر: لوگو + لینک‌های منو + متن حقوق -->
+        <div class="footer-credits">
+          <img
+            src="./images/logo-medallion-256.webp"
+            alt="کافه آرام"
+            class="footer-logo"
+          />
+
+          <ul class="footer-links">
+            <li><a href="index.html">خانه</a></li>
+            <li><a href="menu.html">منو</a></li>
+            <li><a href="index.html#reviews">نظرات</a></li>
+            <li><a href="index.html#about">درباره ما</a></li>
+            <li><a href="index.html#footer">تماس با ما</a></li>
+          </ul>
+
+          <p class="footer-copyright">
+            © کافه آرام ۱۴۰۵. تمامی حقوق محفوظ است.
+          </p>
+          <p class="footer-tagline">طعم حقیقی قهوه را آرام تجربه کنید.</p>
+        </div>
+      </footer>
+    </div>
+
+    <!-- دکمه شناور برگشت به بالای صفحه -->
+    <a href="#siteBody" class="float" aria-label="برگشت به بالا"
+      ><img
+        loading="lazy"
+        decoding="async"
+        src="./images/arrow_upward_24dp_1F1F1F_FILL0_wght400_GRAD0_opsz24.svg"
+        alt=""
+    /></a>
+
+    <script src="./scripts/animations.js"></script>
+    <script src="./scripts/search.js"></script>
+    <script src="./scripts/nav-user.js"></script>
+    <script src="./scripts/cart.js"></script>
+    <script src="./scripts/menu-sidebar.js" defer></script>
+
+    <script src="./scripts/pour.js"></script>
+  </body>
+</html>

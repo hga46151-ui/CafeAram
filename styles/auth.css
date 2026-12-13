@@ -1,0 +1,279 @@
+/******************* صفحه ثبت‌نام / ورود *********************/
+
+.auth {
+  min-height: 70vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--brown1);
+  padding: 4rem 2rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.auth::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(225deg, rgba(190, 119, 38, 0.1), transparent 50%),
+    url("../images/pattern.webp");
+  background-size: 350px;
+  opacity: 0.15;
+  animation: authPatternShift 50s linear infinite reverse;
+  pointer-events: none;
+}
+
+.auth-box {
+  width: 100%;
+  max-width: 42rem;
+  background-color: var(--white);
+  border-radius: 2rem;
+  border: solid var(--brown2);
+  padding: 2.5rem;
+  box-sizing: border-box;
+  opacity: 0;
+  transform: translateY(2.5rem) scale(0.97);
+  animation: authBoxRise 0.6s 0.1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  box-shadow: var(--shadow-lift);
+  position: relative;
+  z-index: 1;
+}
+
+.auth-tab-input {
+  display: none;
+}
+
+.auth-tab-labels {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 2rem;
+  opacity: 0;
+  transform: translateY(0.8rem);
+  animation: authFieldRise 0.5s 0.25s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.auth-tab-labels label {
+  flex: 1;
+  text-align: center;
+  padding: 1rem;
+  border-radius: 1.5rem;
+  font-size: 1.6rem;
+  color: var(--brown1);
+  background-color: var(--brown3);
+  opacity: 0.5;
+  cursor: pointer;
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease,
+    opacity 0.3s ease,
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.auth-tab-labels label:hover {
+  opacity: 0.75;
+  transform: translateY(-0.1rem);
+}
+
+#tab-login:checked ~ .auth-tab-labels label[for="tab-login"],
+#tab-register:checked ~ .auth-tab-labels label[for="tab-register"] {
+  background-color: var(--brown2);
+  color: var(--white);
+  opacity: 1;
+  box-shadow: var(--glow);
+}
+
+.auth-form {
+  display: none;
+  flex-direction: column;
+}
+
+#tab-login:checked ~ .auth-form-login,
+#tab-register:checked ~ .auth-form-register {
+  display: flex;
+}
+
+.auth-form > *:not(.auth-submit) {
+  opacity: 0;
+  transform: translateY(1.2rem);
+  animation: authFieldRise 0.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.auth-form > *:nth-child(1) {
+  animation-delay: 0.1s;
+}
+.auth-form > *:nth-child(2) {
+  animation-delay: 0.16s;
+}
+.auth-form > *:nth-child(3) {
+  animation-delay: 0.22s;
+}
+.auth-form > *:nth-child(4) {
+  animation-delay: 0.28s;
+}
+.auth-form > *:nth-child(5) {
+  animation-delay: 0.34s;
+}
+.auth-form > *:nth-child(6) {
+  animation-delay: 0.4s;
+}
+.auth-form > *:nth-child(7) {
+  animation-delay: 0.46s;
+}
+/* FIX: فرم ثبت‌نام ۹ فیلد قابل‌انیمیشن داره (تا تکرار رمز عبور)، ولی
+   قبلاً delay فقط تا فرزند هفتم تعریف شده بود. لیبل و اینپوت «تکرار
+   رمز عبور» (فرزند ۸ و ۹) بدون delay، همون ابتدای بارگذاری صفحه و
+   زودتر از فیلدهای قبلی‌شون ظاهر می‌شدن؛ این دو خط همون مشکل رو رفع
+   می‌کنه */
+.auth-form > *:nth-child(8) {
+  animation-delay: 0.52s;
+}
+.auth-form > *:nth-child(9) {
+  animation-delay: 0.58s;
+}
+
+.auth-title {
+  color: var(--brown1);
+  text-align: center;
+  font-size: 2.2rem;
+  margin: 0 0 2rem;
+}
+
+.auth-label {
+  color: var(--brown1);
+  font-size: 1.4rem;
+  margin-bottom: 0.5rem;
+}
+
+.auth-input {
+  font-family: inherit;
+  font-size: 1.5rem;
+  padding: 1rem 1.2rem;
+  margin-bottom: 1.5rem;
+  border: solid var(--brown3);
+  border-radius: 1rem;
+  background-color: var(--white);
+  color: var(--brown1);
+  outline: none;
+  transition:
+    border-color 0.25s ease,
+    box-shadow 0.25s ease,
+    transform 0.25s ease;
+}
+
+.auth-input:focus {
+  border-color: var(--brown2);
+  box-shadow: 0 0 0 0.3rem rgba(190, 119, 38, 0.2);
+  transform: translateY(-0.1rem);
+}
+
+.auth-input::placeholder {
+  color: var(--brown3);
+  opacity: 0.7;
+}
+
+.auth-forgot {
+  color: var(--brown2);
+  font-size: 1.3rem;
+  margin-bottom: 1.5rem;
+  text-align: left;
+  transition: color 0.2s ease;
+}
+
+.auth-forgot:hover {
+  text-decoration: underline;
+  color: var(--brown1);
+}
+
+.auth-submit {
+  position: static;
+  transform: none;
+  opacity: 0;
+  width: 100%;
+  border: none;
+  font-size: 1.7rem;
+  cursor: pointer;
+  /* FIX: delay از 0.5s به 0.66s تغییر کرد تا بعد از فیلدهای جدید
+     (تکرار رمز عبور در فرم ثبت‌نام که تا 0.58s ادامه دارن) ظاهر بشه،
+     نه قبلشون */
+  animation: authSubmitRise 0.5s 0.66s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease,
+    background-color 0.3s ease;
+}
+
+.auth-submit:hover {
+  transform: translateY(-0.2rem);
+  box-shadow: var(--shadow-lift), var(--glow);
+}
+
+@media (max-width: 480px) {
+  .auth-box {
+    padding: 2rem 1.5rem;
+  }
+
+  .auth-tab-labels label {
+    font-size: 1.4rem;
+    padding: 0.8rem;
+  }
+
+  .auth-title {
+    font-size: 1.9rem;
+  }
+}
+
+@keyframes authBoxRise {
+  from {
+    opacity: 0;
+    transform: translateY(2.5rem) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes authFieldRise {
+  from {
+    opacity: 0;
+    transform: translateY(1.2rem);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes authSubmitRise {
+  from {
+    opacity: 0;
+    transform: translateY(1.2rem);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes authPatternShift {
+  from {
+    background-position: 0 0;
+  }
+  to {
+    background-position: 350px 350px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .auth::before,
+  .auth-box,
+  .auth-tab-labels,
+  .auth-form > *,
+  .auth-submit {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}

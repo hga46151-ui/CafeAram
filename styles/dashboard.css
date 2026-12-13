@@ -1,0 +1,637 @@
+/* =====================================================================
+   پنل کاربری — کافه آرام
+   فقط همین فایل؛ رنگ‌ها و فونت‌ها از متغیرهای موجود سایت (style/polish).
+   انیمیشن‌ها: فقط transform / opacity، بدون کتابخانه.
+   ===================================================================== */
+
+.dash {
+  --d-frame: var(--cream, #fbf5ec);
+  --d-panel: rgba(190, 119, 38, 0.09);
+  --d-ink: #3a2312;
+  --d-ink-soft: #7a5a3c;
+  --d-line: rgba(85, 51, 24, 0.16);
+  --d-card: #fffdf9;
+  --d-accent: var(--brown2, #be7726);
+  --d-accent-deep: var(--caramel-deep, #8a561b);
+  --d-accent-light: var(--caramel-light, #efb769);
+  --d-active-bg: var(--brown1, #553318);
+  --d-active-ink: var(--cream, #fbf5ec);
+  --d-tile: 35rem; /* هم‌اندازه‌ی پترن صفحه‌ی ورود */
+
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  min-height: 100vh;
+  padding: calc(var(--nav-space, 7.6rem) + 3rem) 2rem 6rem;
+  background-color: var(--brown1);
+}
+[data-theme="dark"] .dash {
+  --d-frame: #221810;
+  --d-panel: rgba(212, 146, 74, 0.07);
+  --d-ink: #f2e8dc;
+  --d-ink-soft: #c2a88c;
+  --d-line: rgba(242, 232, 220, 0.14);
+  --d-card: #2b1d13;
+  --d-active-bg: #d4924a;
+  --d-active-ink: #1b100a;
+}
+
+/* پترن متحرک پس‌زمینه (همان پترن صفحه‌ی ورود) — با transform، نه repaint */
+.dash::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: calc(-1 * var(--d-tile));
+  left: calc(-1 * var(--d-tile));
+  right: 0;
+  bottom: 0;
+  background:
+    linear-gradient(225deg, rgba(190, 119, 38, 0.1), transparent 50%),
+    url("../images/pattern.webp");
+  background-size: auto, var(--d-tile);
+  opacity: 0.15;
+  will-change: transform;
+  animation: dashPattern 50s linear infinite;
+  pointer-events: none;
+}
+@keyframes dashPattern {
+  to {
+    transform: translate3d(var(--d-tile), var(--d-tile), 0);
+  }
+}
+
+/* ---------- صحنه و کادر اصلی ---------- */
+.dash-stage {
+  --d-r: 9rem 2.4rem 9rem 2.4rem; /* بالا-چپ، بالا-راست، پایین-راست، پایین-چپ */
+  position: relative;
+  isolation: isolate;
+  max-width: 108rem;
+  margin: 0 auto;
+  padding: 0 1.8rem; /* جای لایه‌های بیرون‌زده، بدون اسکرول افقی */
+}
+/* لایه‌های نامتقارن بیرون‌زده (حاشیه‌ی منفی) — پشت کادر، نه روی آن */
+.dash-stage::before,
+.dash-stage::after {
+  content: "";
+  position: absolute;
+  inset: 0 1.8rem;
+  z-index: -1;
+  border-radius: var(--d-r);
+  pointer-events: none;
+  opacity: 0;
+  animation: dashFade 0.6s 0.35s ease forwards;
+}
+.dash-stage::before {
+  --o: 0.55;
+  transform: translate(-1.6rem, -1.4rem);
+  border: 0.2rem solid var(--d-accent);
+}
+.dash-stage::after {
+  --o: 0.85;
+  transform: translate(1.6rem, 1.4rem);
+  background: linear-gradient(135deg, var(--d-accent), var(--d-accent-deep));
+}
+
+.dash-frame {
+  position: relative;
+  display: grid;
+  grid-template-columns: 30rem 2.6rem minmax(0, 1fr);
+  background: var(--d-frame);
+  color: var(--d-ink);
+  /* بالا-چپ و پایین-راست بزرگ و نرم؛ دو گوشه‌ی دیگر جمع‌وجور */
+  border-radius: var(--d-r);
+  box-shadow: var(--shadow-lift);
+  opacity: 0;
+  transform: translate3d(0, 2.4rem, 0);
+  animation: dashRise 0.7s 0.1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+@keyframes dashRise {
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+/* ---------- ستون راست: پروفایل و منو ---------- */
+.dash-side {
+  grid-column: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2.2rem;
+  padding: 3.4rem 2.2rem 5.6rem 2rem;
+  background: var(--d-panel);
+  border-radius: 2.4rem 0 9rem 2.4rem;
+}
+
+.dash-profile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+.dash-avatar {
+  display: grid;
+  place-items: center;
+  width: 8.4rem;
+  height: 8.4rem;
+  border-radius: 50%;
+  color: var(--d-accent-deep);
+  background:
+    radial-gradient(circle at 30% 25%, #fff6e6, var(--d-accent-light));
+  box-shadow:
+    0 0 0 0.4rem var(--d-frame),
+    0 0 0 0.6rem var(--d-accent);
+}
+[data-theme="dark"] .dash-avatar {
+  color: #1b100a;
+}
+.dash-avatar .dash-ico {
+  width: 4.2rem;
+  height: 4.2rem;
+}
+.dash-name {
+  margin: 1.8rem 0 0;
+  font-family: "Morabba", "Vazirmatn", Tahoma, sans-serif;
+  font-size: 2.6rem;
+  font-weight: 400;
+  line-height: 1.4;
+  color: var(--d-ink);
+}
+.dash-phone {
+  margin: 0.2rem 0 0;
+  font-size: 1.5rem;
+  color: var(--d-ink-soft);
+}
+.dash-account {
+  display: flex;
+  gap: 0.8rem;
+  width: 100%;
+  margin: 1.8rem 0 0;
+}
+.dash-account div {
+  flex: 1;
+  padding: 0.8rem 0.6rem;
+  border-radius: 1.4rem;
+  background: var(--d-frame);
+  border: 0.1rem solid var(--d-line);
+}
+.dash-account dt {
+  font-size: 1.2rem;
+  color: var(--d-ink-soft);
+}
+.dash-account dd {
+  margin: 0.2rem 0 0;
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--d-ink);
+}
+
+.dash-nav ul {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.dash-nav-link {
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+  min-height: 4.8rem;
+  padding: 0.8rem 1.4rem;
+  border-radius: 1.6rem;
+  font-size: 1.5rem;
+  font-weight: 500;
+  color: var(--d-ink);
+  transition:
+    background-color 0.25s ease,
+    color 0.25s ease,
+    transform 0.25s ease;
+}
+.dash-nav-link .dash-ico {
+  flex: none;
+  width: 2.2rem;
+  height: 2.2rem;
+  color: var(--d-accent-deep);
+  transition: color 0.25s ease;
+}
+[data-theme="dark"] .dash-nav-link .dash-ico {
+  color: var(--d-accent);
+}
+.dash-nav-link:hover {
+  background: var(--d-frame);
+  transform: translateX(-0.4rem);
+}
+.dash-nav-link[aria-current="page"] {
+  background: var(--d-active-bg);
+  color: var(--d-active-ink);
+  font-weight: 700;
+  box-shadow: 0 0.6rem 1.6rem rgba(85, 51, 24, 0.28);
+}
+.dash-nav-link[aria-current="page"] .dash-ico {
+  color: var(--d-accent-light);
+}
+[data-theme="dark"] .dash-nav-link[aria-current="page"] .dash-ico {
+  color: #1b100a;
+}
+.dash-nav-out {
+  margin-top: 1rem;
+  border: 0.1rem dashed var(--d-line);
+}
+.dash-nav-link:focus-visible {
+  outline: 0.3rem solid var(--d-accent);
+  outline-offset: 0.2rem;
+}
+
+/* ---------- خط جداکننده‌ی موج‌دار و متحرک ---------- */
+.dash-wave {
+  grid-column: 2;
+  position: relative;
+  overflow: hidden;
+  --wave-period: 12rem;
+}
+.dash-wave span {
+  position: absolute;
+  top: calc(-1 * var(--wave-period));
+  bottom: 0;
+  left: 50%;
+  width: 2.6rem;
+  margin-left: -1.3rem;
+  background: linear-gradient(
+    180deg,
+    var(--d-accent-light),
+    var(--d-accent) 50%,
+    var(--d-accent-deep)
+  );
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 120'%3E%3Cpath d='M13 0C23 15 23 45 13 60S3 105 13 120' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E")
+    center top / 2.6rem 12rem repeat-y;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 120'%3E%3Cpath d='M13 0C23 15 23 45 13 60S3 105 13 120' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E")
+    center top / 2.6rem 12rem repeat-y;
+  will-change: transform;
+  animation: dashWave 7s linear infinite;
+}
+@keyframes dashWave {
+  to {
+    transform: translate3d(0, var(--wave-period), 0);
+  }
+}
+
+/* ---------- بخش اصلی: آخرین فعالیت‌ها ---------- */
+.dash-main {
+  grid-column: 3;
+  padding: 4.2rem 3.4rem 5.6rem 4rem;
+  min-width: 0;
+}
+.dash-head {
+  margin-bottom: 2.6rem;
+}
+.dash-title {
+  margin: 0;
+  font-family: "Morabba", "Vazirmatn", Tahoma, sans-serif;
+  font-size: clamp(3rem, 3.6vw, 4rem);
+  font-weight: 400;
+  line-height: 1.3;
+  color: var(--d-ink);
+}
+.dash-sub {
+  margin: 0.6rem 0 0;
+  font-size: 1.5rem;
+  color: var(--d-ink-soft);
+}
+
+.dash-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 1.8rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.dash-card {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 1.8rem;
+  min-height: 10rem;
+  padding: 1.8rem 2.2rem;
+  background: var(--d-card);
+  border: 0.1rem solid var(--d-line);
+  border-radius: 2.2rem 2.2rem 2.2rem 5rem;
+  box-shadow: 0 0.4rem 1.4rem rgba(85, 51, 24, 0.07);
+  opacity: 0;
+  transform: translate3d(0, 1.4rem, 0);
+  animation: dashCard 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation-delay: calc(0.55s + var(--i, 1) * 0.12s);
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease,
+    border-color 0.3s ease;
+}
+@keyframes dashCard {
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+.dash-card:hover {
+  border-color: var(--d-accent);
+  box-shadow: 0 1rem 2.4rem rgba(85, 51, 24, 0.16);
+  transform: translate3d(0, -0.3rem, 0);
+}
+.dash-card-ico {
+  display: grid;
+  place-items: center;
+  width: 5.4rem;
+  height: 5.4rem;
+  border-radius: 50%;
+  color: var(--d-accent-deep);
+  background: var(--d-panel);
+  border: 0.1rem solid var(--d-line);
+}
+[data-theme="dark"] .dash-card-ico {
+  color: var(--d-accent);
+}
+.dash-card-ico .dash-ico {
+  width: 2.6rem;
+  height: 2.6rem;
+}
+.dash-card-title {
+  margin: 0;
+  font-size: 1.7rem;
+  font-weight: 700;
+  line-height: 1.6;
+  color: var(--d-ink);
+}
+.dash-card-meta {
+  margin: 0.2rem 0 0;
+  font-size: 1.4rem;
+  color: var(--d-ink-soft);
+}
+.dash-card-side {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.8rem;
+  text-align: left;
+}
+.dash-card-time {
+  font-size: 1.3rem;
+  color: var(--d-ink-soft);
+  white-space: nowrap;
+}
+
+/* وضعیت: فقط با تفاوت پر/نیمه‌پر/خطی از هم جدا می‌شود و متن هم دارد */
+.dash-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.4rem 1.2rem;
+  border-radius: 99rem;
+  font-size: 1.3rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.dash-badge::before {
+  content: "";
+  width: 0.7rem;
+  height: 0.7rem;
+  border-radius: 50%;
+  background: currentColor;
+}
+.dash-badge-solid {
+  background: var(--d-active-bg);
+  color: var(--d-active-ink);
+}
+.dash-badge-soft {
+  background: rgba(190, 119, 38, 0.18);
+  color: var(--d-accent-deep);
+}
+[data-theme="dark"] .dash-badge-soft {
+  color: var(--d-accent-light);
+}
+.dash-badge-line {
+  border: 0.1rem solid var(--d-line);
+  color: var(--d-ink-soft);
+}
+.dash-badge-soft::before {
+  animation: dashPulse 2.4s ease-in-out infinite;
+}
+@keyframes dashPulse {
+  50% {
+    opacity: 0.35;
+  }
+}
+
+/* ---------- حالت خالی: کاربر هنوز فعالیتی ندارد ---------- */
+.dash-main {
+  display: flex;
+  flex-direction: column;
+}
+.dash-empty {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.8rem;
+  min-height: 34rem;
+  padding: 3rem 2rem;
+  text-align: center;
+  border: 0.2rem dashed var(--d-line);
+  border-radius: 2.4rem 2.4rem 2.4rem 6rem;
+  opacity: 0;
+  transform: translate3d(0, 1.4rem, 0);
+  animation: dashCard 0.55s 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+.dash-empty-ico {
+  display: grid;
+  place-items: center;
+  width: 8rem;
+  height: 8rem;
+  border-radius: 50%;
+  color: var(--d-accent-deep);
+  background: var(--d-panel);
+  border: 0.1rem solid var(--d-line);
+}
+[data-theme="dark"] .dash-empty-ico {
+  color: var(--d-accent);
+}
+.dash-empty-ico .dash-ico {
+  width: 4rem;
+  height: 4rem;
+}
+.dash-empty-text {
+  margin: 0;
+  max-width: 46rem;
+  font-family: "Morabba", "Vazirmatn", Tahoma, sans-serif;
+  font-size: 2.6rem;
+  line-height: 1.6;
+  color: var(--d-ink);
+}
+.dash-empty-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1.2rem;
+}
+.dash-btn-ghost {
+  background: transparent;
+  color: var(--d-ink);
+  border: 0.2rem solid var(--d-accent);
+}
+.dash-btn-ghost:hover {
+  background: var(--d-accent);
+  color: var(--d-active-ink);
+}
+.dash-empty-actions .button:focus-visible {
+  outline: 0.3rem solid var(--d-accent);
+  outline-offset: 0.3rem;
+}
+
+/* ---------- تبلت ---------- */
+@media (max-width: 1000px) {
+  .dash {
+    padding-inline: 1.4rem;
+  }
+  .dash-stage {
+    --d-r: 6rem 2.2rem 6rem 2.2rem;
+  }
+  .dash-frame {
+    grid-template-columns: 25rem 2.2rem minmax(0, 1fr);
+    border-radius: var(--d-r);
+  }
+  .dash-side {
+    padding: 3rem 1.4rem 5rem;
+    border-radius: 2.2rem 0 6rem 2.2rem;
+  }
+  .dash-main {
+    padding: 3.4rem 2rem 5rem 2.4rem;
+  }
+  .dash-card {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+  .dash-card-side {
+    grid-column: 1 / -1;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+}
+
+/* ---------- موبایل: منو بالا، محتوا زیرش؛ موج افقی ---------- */
+@media (max-width: 720px) {
+  .dash {
+    padding: calc(var(--nav-space, 6.6rem) + 2rem) 0.8rem 4rem;
+  }
+  .dash-stage {
+    --d-r: 4rem 1.8rem 4rem 1.8rem;
+    padding: 0 1rem;
+  }
+  .dash-stage::before,
+  .dash-stage::after {
+    inset: 0 1rem;
+  }
+  .dash-frame {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto 2.2rem auto;
+  }
+  .dash-stage::before {
+    transform: translate(-0.9rem, -0.8rem);
+  }
+  .dash-stage::after {
+    transform: translate(0.9rem, 0.8rem);
+  }
+  .dash-side {
+    grid-column: 1;
+    padding: 2.4rem 1.4rem 2rem;
+    border-radius: 1.8rem 1.8rem 0 0;
+  }
+  .dash-avatar {
+    width: 7rem;
+    height: 7rem;
+  }
+  .dash-nav ul {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .dash-nav-link {
+    min-height: 4.4rem;
+    padding-inline: 1rem;
+    font-size: 1.4rem;
+  }
+  .dash-nav-out {
+    grid-column: 1 / -1;
+    margin-top: 0.4rem;
+  }
+  .dash-wave {
+    grid-column: 1;
+    grid-row: 2;
+  }
+  .dash-wave span {
+    left: calc(-1 * var(--wave-period));
+    right: 0;
+    bottom: auto;
+    width: auto;
+    height: 2.6rem;
+    top: 50%;
+    margin: -1.3rem 0 0;
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 26'%3E%3Cpath d='M0 13C15 23 45 23 60 13S105 3 120 13' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E")
+      left center / 12rem 2.6rem repeat-x;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 26'%3E%3Cpath d='M0 13C15 23 45 23 60 13S105 3 120 13' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E")
+      left center / 12rem 2.6rem repeat-x;
+    background: linear-gradient(
+      90deg,
+      var(--d-accent-light),
+      var(--d-accent),
+      var(--d-accent-deep)
+    );
+    animation-name: dashWaveX;
+  }
+  .dash-main {
+    grid-column: 1;
+    grid-row: 3;
+    padding: 2rem 1.4rem 4.4rem;
+  }
+  .dash-card {
+    padding: 1.4rem 1.4rem;
+    gap: 1.2rem;
+    border-radius: 1.8rem 1.8rem 1.8rem 3.4rem;
+  }
+  .dash-card-ico {
+    width: 4.6rem;
+    height: 4.6rem;
+  }
+}
+@keyframes dashWaveX {
+  to {
+    transform: translate3d(var(--wave-period), 0, 0);
+  }
+}
+
+/* ---------- کاهش حرکت ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .dash::before,
+  .dash-wave span,
+  .dash-badge-soft::before {
+    animation: none !important;
+  }
+  .dash-stage::before,
+  .dash-stage::after,
+  .dash-frame,
+  .dash-empty,
+  .dash-card {
+    animation: dashFade 0.15s linear forwards !important;
+    animation-delay: 0s !important;
+    transform: none;
+  }
+  .dash-nav-link:hover,
+  .dash-card:hover {
+    transform: none;
+  }
+}
+@keyframes dashFade {
+  to {
+    opacity: var(--o, 1);
+  }
+}

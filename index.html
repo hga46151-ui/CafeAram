@@ -1,0 +1,797 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+  <head>
+    <!-- تنظیمات اولیه صفحه -->
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script>
+      (function () {
+        var saved = localStorage.getItem("cafe-arameh-theme");
+        if (saved === "dark" || saved === "light") {
+          document.documentElement.setAttribute("data-theme", saved);
+        } else if (window.matchMedia("(prefers-color-scheme: dark)").matches) {
+          document.documentElement.setAttribute("data-theme", "dark");
+        }
+      })();
+    </script>
+    <link rel="stylesheet" href="./styles/normalize.css" />
+    <link rel="stylesheet" href="./styles/style.css" />
+    <link rel="stylesheet" href="./styles/polish.css" />
+    <link rel="stylesheet" href="./styles/search.css" />
+    <link rel="stylesheet" href="./styles/cart.css" />
+    <link rel="stylesheet" href="./styles/waves.css" />
+    <link rel="stylesheet" href="./styles/hero-stable.css" />
+    <link rel="stylesheet" href="./styles/gallery.css" />
+    <link rel="stylesheet" href="./styles/story-deco.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="shortcut icon"
+      href="./images/logo-medallion-256.webp"
+      type="image/webp"
+    />
+    <title>کافه آرام</title>
+  </head>
+  <body>
+    <!-- صفحه لودینگ -->
+    <div class="page-loader" id="pageLoader" aria-live="polite">
+      <div class="loader-inner">
+        <img
+          src="./images/logo-medallion-256.webp"
+          alt=""
+          class="loader-logo"
+        />
+        <p class="loader-brand">کافه آرام</p>
+        <div class="loader-track"><div class="loader-fill"></div></div>
+        <p class="loader-tagline">در حال دم کردن...</p>
+      </div>
+    </div>
+
+    <!-- بسته‌ی اصلی سایت: از نوار بالا تا ته فوتر همه داخل همینه، تا
+         نوبار (sticky) بتونه در کل همین محدوده -یعنی تا آخر فوتر- بالا بمونه -->
+    <div class="site-body" id="siteBody">
+      <!-- عکس پس‌زمینه‌ی هیرو؛ پشت نوار ثبت‌نام و نوبار اصلی کشیده
+           می‌شه. ارتفاعش رو اسکریپت پایین صفحه، بر اساس ارتفاع واقعی
+           این سه بخش (نوار بالا + نوبار + هیرو) تنظیم می‌کنه -->
+      <div class="hero-media" id="heroMedia">
+        <img src="./images/2323.webp" alt="" />
+      </div>
+
+      <!-- نوار بالای هدر: ثبت‌نام / ورود -->
+      <!-- نوار اصلی ناوبری: sticky و حالا در کل طول اسکرول صفحه -تا
+           آخر فوتر- بالا می‌مونه، چون محدوده‌ی چسبندگیش (.site-body)
+           کل صفحه رو در بر می‌گیره -->
+      <nav class="navbar" id="mainNavbar">
+        <div class="navbar-inner">
+          <h1 class="h1-navbar">
+            <a href="index.html" class="navbar-logo-link">
+              <img
+                src="./images/logo-medallion-256.webp"
+                alt="کافه آرام"
+                class="navbar-logo"
+              />
+            </a>
+          </h1>
+
+          <!-- اسم کافه، وسط نوبار -->
+          <h2 class="navbar-title">کافه آرام</h2>
+
+          <div class="navbar-actions">
+            <button
+              type="button"
+              class="theme-toggle"
+              aria-label="تغییر حالت روشن/تاریک"
+            >
+              <svg
+                class="theme-icon theme-icon-sun"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                aria-hidden="true"
+              >
+                <circle cx="12" cy="12" r="4" />
+                <path
+                  d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"
+                />
+              </svg>
+              <svg
+                class="theme-icon theme-icon-moon"
+                viewBox="0 0 24 24"
+                fill="currentColor"
+                aria-hidden="true"
+              >
+                <path d="M21 14.5A8.5 8.5 0 1 1 9.5 3 6.5 6.5 0 0 0 21 14.5z" />
+              </svg>
+            </button>
+            <a href="auth.html" class="nav-cta">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <circle cx="12" cy="8" r="4" />
+                <path d="M4 21c0-4 3.6-7 8-7s8 3 8 7" />
+              </svg>
+              <span class="nav-cta-label">ثبت نام/ ورود</span>
+            </a>
+            <button
+              type="button"
+              class="nav-toggle"
+              aria-label="باز کردن منو"
+              aria-expanded="false"
+              aria-controls="mainNav"
+            >
+              <span class="nav-toggle-bar"></span>
+              <span class="nav-toggle-bar"></span>
+              <span class="nav-toggle-bar"></span>
+            </button>
+          </div>
+        </div>
+        <div class="div-nav" id="mainNav">
+          <a href="menu.html" class="nav-item">منو</a>
+          <a href="#reviews" class="nav-item">نظرات</a>
+          <a href="#footer" class="nav-item">تماس با ما</a>
+          <a href="#about" class="nav-item">درباره ما</a>
+        </div>
+        <div class="nav-overlay" id="navOverlay" aria-hidden="true"></div>
+      </nav>
+
+      <!-- هدر: بخش هیرو (پیام + دکمه رزرو) + گالری تصاویر -->
+      <header class="header" id="header">
+        <div class="hero" id="hero">
+          <h1 class="message">طعم حقیقی قهوه را آرام تجربه کنید</h1>
+          <div class="hero-actions">
+            <a href="reservation.html" class="button button-yellow"
+              >رزرو نوبت آنلاین</a
+            >
+            <a href="menu.html" class="button button-outline">مشاهده منو</a>
+          </div>
+        </div>
+
+        <!-- گالری تصاویر -->
+        <section class="gallery" id="gallery" aria-labelledby="gallery-title">
+          <!-- دکور تم قهوه (تزئینی) -->
+          <div class="gallery-deco" aria-hidden="true">
+            <svg
+              width="0"
+              height="0"
+              style="position: absolute"
+              focusable="false"
+            >
+              <defs>
+                <symbol id="g-bean" viewBox="0 0 48 48">
+                  <ellipse
+                    cx="24"
+                    cy="24"
+                    rx="12"
+                    ry="19"
+                    transform="rotate(35 24 24)"
+                  />
+                  <path d="M16 37c9-8 5-16 15-25" />
+                </symbol>
+                <symbol id="g-leaf" viewBox="0 0 90 140">
+                  <path d="M45 136C40 100 48 60 52 6" />
+                  <path
+                    d="M47 112c-18-2-28-14-30-28 18 0 29 10 30 28zM48 82c16-4 26-16 26-30-17 2-27 14-26 30zM50 52c-14-2-22-12-24-24 15 0 24 8 24 24z"
+                  />
+                </symbol>
+                <symbol id="g-cup" viewBox="0 0 120 100">
+                  <path
+                    d="M20 40h64v12a30 30 0 0 1-30 30h-4a30 30 0 0 1-30-30z"
+                  />
+                  <path d="M84 48h6a10 10 0 0 1 0 20h-8" />
+                  <path d="M10 92h92" />
+                </symbol>
+              </defs>
+            </svg>
+            <svg class="deco deco-bean d1" viewBox="0 0 48 48">
+              <use href="#g-bean" />
+            </svg>
+            <svg class="deco deco-bean d2" viewBox="0 0 48 48">
+              <use href="#g-bean" />
+            </svg>
+            <svg class="deco deco-bean d3" viewBox="0 0 48 48">
+              <use href="#g-bean" />
+            </svg>
+            <svg class="deco deco-bean d4" viewBox="0 0 48 48">
+              <use href="#g-bean" />
+            </svg>
+            <svg class="deco deco-bean d5" viewBox="0 0 48 48">
+              <use href="#g-bean" />
+            </svg>
+            <svg class="deco deco-bean d6" viewBox="0 0 48 48">
+              <use href="#g-bean" />
+            </svg>
+            <svg class="deco deco-leaf l1" viewBox="0 0 90 140">
+              <use href="#g-leaf" />
+            </svg>
+            <svg class="deco deco-leaf l2" viewBox="0 0 90 140">
+              <use href="#g-leaf" />
+            </svg>
+            <svg class="deco deco-bean d7" viewBox="0 0 48 48">
+              <use href="#g-bean" />
+            </svg>
+            <svg class="deco deco-bean d8" viewBox="0 0 48 48">
+              <use href="#g-bean" />
+            </svg>
+            <svg class="deco deco-bean d9" viewBox="0 0 48 48">
+              <use href="#g-bean" />
+            </svg>
+            <svg class="deco deco-bean d10" viewBox="0 0 48 48">
+              <use href="#g-bean" />
+            </svg>
+            <svg class="deco deco-bean d11" viewBox="0 0 48 48">
+              <use href="#g-bean" />
+            </svg>
+            <svg class="deco deco-bean d12" viewBox="0 0 48 48">
+              <use href="#g-bean" />
+            </svg>
+            <svg class="deco deco-bean d13" viewBox="0 0 48 48">
+              <use href="#g-bean" />
+            </svg>
+            <svg class="deco deco-bean d14" viewBox="0 0 48 48">
+              <use href="#g-bean" />
+            </svg>
+            <svg class="deco deco-bean d15" viewBox="0 0 48 48">
+              <use href="#g-bean" />
+            </svg>
+            <svg class="deco deco-bean d16" viewBox="0 0 48 48">
+              <use href="#g-bean" />
+            </svg>
+            <svg class="deco deco-leaf l3" viewBox="0 0 90 140">
+              <use href="#g-leaf" />
+            </svg>
+            <svg class="deco deco-leaf l4" viewBox="0 0 90 140">
+              <use href="#g-leaf" />
+            </svg>
+            <svg class="deco deco-ring r1" viewBox="0 0 100 100">
+              <circle cx="50" cy="50" r="46" />
+              <circle cx="50" cy="50" r="38" stroke-dasharray="4 7" />
+            </svg>
+            <svg class="deco deco-ring r2" viewBox="0 0 100 100">
+              <circle cx="50" cy="50" r="46" />
+              <circle cx="50" cy="50" r="38" stroke-dasharray="4 7" />
+            </svg>
+            <svg class="deco deco-spark k1" viewBox="0 0 24 24">
+              <path d="M12 2v20M2 12h20M5.5 5.5l13 13M18.5 5.5l-13 13" />
+            </svg>
+            <svg class="deco deco-spark k2" viewBox="0 0 24 24">
+              <path d="M12 2v20M2 12h20M5.5 5.5l13 13M18.5 5.5l-13 13" />
+            </svg>
+            <svg class="deco deco-spark k3" viewBox="0 0 24 24">
+              <path d="M12 2v20M2 12h20M5.5 5.5l13 13M18.5 5.5l-13 13" />
+            </svg>
+            <svg class="deco deco-spark k4" viewBox="0 0 24 24">
+              <path d="M12 2v20M2 12h20M5.5 5.5l13 13M18.5 5.5l-13 13" />
+            </svg>
+            <svg class="deco deco-spark k5" viewBox="0 0 24 24">
+              <path d="M12 2v20M2 12h20M5.5 5.5l13 13M18.5 5.5l-13 13" />
+            </svg>
+            <svg class="deco deco-spark k6" viewBox="0 0 24 24">
+              <path d="M12 2v20M2 12h20M5.5 5.5l13 13M18.5 5.5l-13 13" />
+            </svg>
+            <svg class="deco deco-spark k7" viewBox="0 0 24 24">
+              <path d="M12 2v20M2 12h20M5.5 5.5l13 13M18.5 5.5l-13 13" />
+            </svg>
+            <svg class="deco deco-spark k8" viewBox="0 0 24 24">
+              <path d="M12 2v20M2 12h20M5.5 5.5l13 13M18.5 5.5l-13 13" />
+            </svg>
+            <div class="deco deco-cup c2">
+              <svg class="steam" viewBox="0 0 120 50">
+                <path class="w1" d="M42 46c-7-9 7-14 0-24s6-14 0-20" />
+                <path class="w2" d="M62 46c-7-9 7-14 0-24s6-14 0-20" />
+                <path class="w3" d="M82 46c-7-9 7-14 0-24s6-14 0-20" />
+              </svg>
+              <svg viewBox="0 0 120 100"><use href="#g-cup" /></svg>
+            </div>
+            <div class="deco deco-cup c1">
+              <svg class="steam" viewBox="0 0 120 50">
+                <path class="w1" d="M42 46c-7-9 7-14 0-24s6-14 0-20" />
+                <path class="w2" d="M62 46c-7-9 7-14 0-24s6-14 0-20" />
+                <path class="w3" d="M82 46c-7-9 7-14 0-24s6-14 0-20" />
+              </svg>
+              <svg viewBox="0 0 120 100"><use href="#g-cup" /></svg>
+            </div>
+          </div>
+          <div class="gallery-head">
+            <p class="gallery-eyebrow" lang="en" dir="ltr">A GLIMPSE OF ARAM</p>
+            <h2 class="gallery-title" id="gallery-title">لحظه‌هایی از آرام</h2>
+            <p class="gallery-desc">جایی برای طعم، آرامش و خاطره‌های ماندگار</p>
+          </div>
+          <div class="gallery-grid">
+            <a
+              class="gallery-item gallery-item--1"
+              href="./images/1.webp"
+              aria-haspopup="dialog"
+            >
+              <img
+                src="./images/1.webp"
+                srcset="
+                  ./images/gallery/1-480.webp  480w,
+                  ./images/gallery/1-800.webp  800w,
+                  ./images/1.webp             1254w
+                "
+                sizes="(min-width:1000px) 42vw, (min-width:600px) 66vw, 100vw"
+                width="1254"
+                height="1254"
+                alt="باریستا در حال ریختن شیر برای یک فنجان قهوه"
+                loading="lazy"
+                decoding="async"
+              />
+              <span class="gallery-item-icon" aria-hidden="true"
+                ><svg
+                  viewBox="0 0 24 24"
+                  width="22"
+                  height="22"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.6"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <circle cx="11" cy="11" r="6.5" />
+                  <path d="M20 20l-4.2-4.2M11 8.5v5M8.5 11h5" /></svg
+              ></span>
+            </a>
+            <a
+              class="gallery-item gallery-item--2"
+              href="./images/2.webp"
+              aria-haspopup="dialog"
+            >
+              <img
+                src="./images/2.webp"
+                srcset="
+                  ./images/gallery/2-480.webp  480w,
+                  ./images/gallery/2-800.webp  800w,
+                  ./images/2.webp             1254w
+                "
+                sizes="(min-width:1000px) 33vw, (min-width:600px) 34vw, 50vw"
+                width="1254"
+                height="1254"
+                alt="فضای داخلی گرم و دنج کافه آرام با نور ملایم"
+                loading="lazy"
+                decoding="async"
+              />
+              <span class="gallery-item-icon" aria-hidden="true"
+                ><svg
+                  viewBox="0 0 24 24"
+                  width="22"
+                  height="22"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.6"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <circle cx="11" cy="11" r="6.5" />
+                  <path d="M20 20l-4.2-4.2M11 8.5v5M8.5 11h5" /></svg
+              ></span>
+            </a>
+            <a
+              class="gallery-item gallery-item--3"
+              href="./images/3.webp"
+              aria-haspopup="dialog"
+            >
+              <img
+                src="./images/3.webp"
+                srcset="
+                  ./images/gallery/3-480.webp  480w,
+                  ./images/gallery/3-800.webp  800w,
+                  ./images/3.webp             1254w
+                "
+                sizes="(min-width:1000px) 30vw, (min-width:600px) 34vw, 50vw"
+                width="1254"
+                height="1254"
+                alt="ورودی کافه آرام در عصر"
+                loading="lazy"
+                decoding="async"
+              />
+              <span class="gallery-item-icon" aria-hidden="true"
+                ><svg
+                  viewBox="0 0 24 24"
+                  width="22"
+                  height="22"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.6"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <circle cx="11" cy="11" r="6.5" />
+                  <path d="M20 20l-4.2-4.2M11 8.5v5M8.5 11h5" /></svg
+              ></span>
+            </a>
+            <a
+              class="gallery-item gallery-item--4"
+              href="./images/4.webp"
+              aria-haspopup="dialog"
+            >
+              <img
+                src="./images/4.webp"
+                srcset="./images/4.webp 447w"
+                sizes="(min-width:1000px) 30vw, (min-width:600px) 34vw, 50vw"
+                width="447"
+                height="447"
+                alt="لاته‌آرت روی میز چوبی کافه"
+                loading="lazy"
+                decoding="async"
+              />
+              <span class="gallery-item-icon" aria-hidden="true"
+                ><svg
+                  viewBox="0 0 24 24"
+                  width="22"
+                  height="22"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.6"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <circle cx="11" cy="11" r="6.5" />
+                  <path d="M20 20l-4.2-4.2M11 8.5v5M8.5 11h5" /></svg
+              ></span>
+            </a>
+            <a
+              class="gallery-item gallery-item--5"
+              href="./images/5.webp"
+              aria-haspopup="dialog"
+            >
+              <img
+                src="./images/5.webp"
+                srcset="
+                  ./images/gallery/5-480.webp  480w,
+                  ./images/gallery/5-800.webp  800w,
+                  ./images/5.webp             1254w
+                "
+                sizes="(min-width:1000px) 30vw, (min-width:600px) 34vw, 50vw"
+                width="1254"
+                height="1254"
+                alt="فنجان قهوه کنار دانه‌های قهوه"
+                loading="lazy"
+                decoding="async"
+              />
+              <span class="gallery-item-icon" aria-hidden="true"
+                ><svg
+                  viewBox="0 0 24 24"
+                  width="22"
+                  height="22"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.6"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <circle cx="11" cy="11" r="6.5" />
+                  <path d="M20 20l-4.2-4.2M11 8.5v5M8.5 11h5" /></svg
+              ></span>
+            </a>
+            <a
+              class="gallery-item gallery-item--6"
+              href="./images/6.webp"
+              aria-haspopup="dialog"
+            >
+              <img
+                src="./images/6.webp"
+                srcset="
+                  ./images/gallery/6-480.webp  480w,
+                  ./images/gallery/6-800.webp  800w,
+                  ./images/6.webp             1254w
+                "
+                sizes="(min-width:1000px) 30vw, (min-width:600px) 34vw, 50vw"
+                width="1254"
+                height="1254"
+                alt="چای و کیک شکلاتی روی میز چوبی"
+                loading="lazy"
+                decoding="async"
+              />
+              <span class="gallery-item-icon" aria-hidden="true"
+                ><svg
+                  viewBox="0 0 24 24"
+                  width="22"
+                  height="22"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.6"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <circle cx="11" cy="11" r="6.5" />
+                  <path d="M20 20l-4.2-4.2M11 8.5v5M8.5 11h5" /></svg
+              ></span>
+            </a>
+          </div>
+        </section>
+      </header>
+
+      <!-- درباره ما + نظرات: لایه دکور تزئینی (لامپ، مداد، حباب نظر، ستاره، قلب، دانه قهوه) -->
+      <div class="story">
+        <div class="story-deco" aria-hidden="true">
+          <svg
+            width="0"
+            height="0"
+            style="position: absolute"
+            focusable="false"
+          >
+            <defs>
+              <symbol id="sd-bulb" viewBox="0 0 64 72">
+                <path
+                  d="M32 14a17 17 0 0 0-9 31.5V52h18v-6.5A17 17 0 0 0 32 14z"
+                />
+                <path d="M25 58h14M28 64h8" />
+                <path d="M32 40V30M27 30h10" />
+                <g class="rays">
+                  <path d="M32 2v5M10 10l4 4M54 10l-4 4M4 30h5M55 30h5" />
+                </g>
+              </symbol>
+              <symbol id="sd-pencil" viewBox="0 0 64 64">
+                <path d="M8 56l4-15L43 10l11 11L23 52z" />
+                <path d="M37 16l11 11M12 41l11 11M8 56l8-2" />
+              </symbol>
+              <symbol id="sd-bubble" viewBox="0 0 64 64">
+                <path d="M8 12h48v32H30L18 55V44H8z" />
+                <path d="M18 22h28M18 31h18" />
+              </symbol>
+              <symbol id="sd-heart" viewBox="0 0 64 64">
+                <path
+                  d="M32 54C10 38 7 25 15 16a12 12 0 0 1 17 2 12 12 0 0 1 17-2c8 9 5 22-17 38z"
+                />
+              </symbol>
+              <symbol id="sd-star" viewBox="0 0 64 64">
+                <path
+                  d="M32 6l7.5 17 18.5 1.6-14 12.2 4.2 18.2L32 45l-16.2 10 4.2-18.2L6 24.6 24.5 23z"
+                />
+              </symbol>
+              <symbol id="sd-quote" viewBox="0 0 64 64">
+                <path
+                  d="M26 22C14 24 8 32 8 42a8 8 0 1 0 14-5M54 22C42 24 36 32 36 42a8 8 0 1 0 14-5"
+                />
+              </symbol>
+            </defs>
+          </svg>
+          <svg class="sd sd-bulb b1" viewBox="0 0 64 72">
+            <use href="#sd-bulb" />
+          </svg>
+          <svg class="sd sd-pencil p1" viewBox="0 0 64 64">
+            <use href="#sd-pencil" />
+          </svg>
+          <svg class="sd sd-bean n1" viewBox="0 0 48 48">
+            <use href="#g-bean" />
+          </svg>
+          <svg class="sd sd-bubble c1" viewBox="0 0 64 64">
+            <use href="#sd-bubble" />
+          </svg>
+          <svg class="sd sd-heart h1" viewBox="0 0 64 64">
+            <use href="#sd-heart" />
+          </svg>
+          <svg class="sd sd-star s1" viewBox="0 0 64 64">
+            <use href="#sd-star" />
+          </svg>
+          <svg class="sd sd-star s2" viewBox="0 0 64 64">
+            <use href="#sd-star" />
+          </svg>
+          <svg class="sd sd-quote q1" viewBox="0 0 64 64">
+            <use href="#sd-quote" />
+          </svg>
+          <svg class="sd sd-bean n2" viewBox="0 0 48 48">
+            <use href="#g-bean" />
+          </svg>
+          <svg class="sd sd-star s3" viewBox="0 0 64 64">
+            <use href="#sd-star" />
+          </svg>
+          <svg class="sd sd-pencil p2" viewBox="0 0 64 64">
+            <use href="#sd-pencil" />
+          </svg>
+          <svg class="sd sd-bulb b2" viewBox="0 0 64 72">
+            <use href="#sd-bulb" />
+          </svg>
+          <svg class="sd sd-bean n3" viewBox="0 0 48 48">
+            <use href="#g-bean" />
+          </svg>
+          <svg class="sd sd-heart h2" viewBox="0 0 64 64">
+            <use href="#sd-heart" />
+          </svg>
+          <svg class="sd sd-bean n4 far" viewBox="0 0 48 48">
+            <use href="#g-bean" />
+          </svg>
+          <svg class="sd sd-bubble c2 far" viewBox="0 0 64 64">
+            <use href="#sd-bubble" />
+          </svg>
+          <svg class="sd sd-star s4 far" viewBox="0 0 64 64">
+            <use href="#sd-star" />
+          </svg>
+          <svg class="sd sd-bean n5 far" viewBox="0 0 48 48">
+            <use href="#g-bean" />
+          </svg>
+          <svg class="sd sd-heart h3 far" viewBox="0 0 64 64">
+            <use href="#sd-heart" />
+          </svg>
+          <svg class="sd sd-bean n6 far" viewBox="0 0 48 48">
+            <use href="#g-bean" />
+          </svg>
+          <svg class="sd sd-bulb b3 far" viewBox="0 0 64 72">
+            <use href="#sd-bulb" />
+          </svg>
+          <svg class="sd sd-star s5 far" viewBox="0 0 64 64">
+            <use href="#sd-star" />
+          </svg>
+          <svg class="sd sd-quote q2 far" viewBox="0 0 64 64">
+            <use href="#sd-quote" />
+          </svg>
+          <svg class="sd sd-star s6 gap" viewBox="0 0 64 64">
+            <use href="#sd-star" />
+          </svg>
+          <svg class="sd sd-bean n7 gap" viewBox="0 0 48 48">
+            <use href="#g-bean" />
+          </svg>
+          <svg class="sd sd-star s7 gap" viewBox="0 0 64 64">
+            <use href="#sd-star" />
+          </svg>
+          <svg class="sd sd-bean n8 gap" viewBox="0 0 48 48">
+            <use href="#g-bean" />
+          </svg>
+        </div>
+
+        <!-- بخش درباره ما -->
+        <section class="about" id="about">
+          <div class="about-img"></div>
+          <div class="about-text">
+            <h2 class="section-title">درباره ما</h2>
+            <p>
+              کافه آرام از سال ۱۳۹۸ با هدف ساده، یک فنجان قهوه‌ی خوب و یک فضای
+              آرام، شروع به کار کرد. ما دانه‌های قهوه رو با دقت انتخاب و به‌صورت
+              تازه رست می‌کنیم تا هر فنجون طعم واقعی خودش رو داشته باشه.
+            </p>
+            <p>
+              فضای کافه برای کار، دورهمی و لحظه‌های آروم طراحی شده؛ جایی که وقت
+              گذروندن به‌جای عجله، کیفیت داره.
+            </p>
+          </div>
+        </section>
+
+        <!-- بخش نظرات مشتریان -->
+        <section class="reviews" id="reviews">
+          <h2 class="section-title">نظرات مشتریان</h2>
+          <div class="reviews-list">
+            <!-- نظر ۱ -->
+            <div class="review-card">
+              <span class="review-stars" aria-label="۵ ستاره">★★★★★</span>
+              <p class="review-text">
+                فضای کافه خیلی آرومه و قهوه‌هاشون واقعاً متفاوته. همیشه اینجا رو
+                برای کار انتخاب می‌کنم.
+              </p>
+              <span class="review-name">— سارا محمدی</span>
+            </div>
+
+            <!-- نظر ۲ -->
+            <div class="review-card">
+              <span class="review-stars" aria-label="۵ ستاره">★★★★★</span>
+              <p class="review-text">
+                برخورد پرسنل عالی بود و طعم لاته اینجا رو هیچ‌جای دیگه پیدا
+                نکردم.
+              </p>
+              <span class="review-name">— امیر رضایی</span>
+            </div>
+
+            <!-- نظر ۳ -->
+            <div class="review-card">
+              <span class="review-stars" aria-label="۵ ستاره">★★★★★</span>
+              <p class="review-text">
+                دکور کافه خیلی دلنشینه و نور طبیعی زیادی داره. حتماً دوباره
+                میام.
+              </p>
+              <span class="review-name">— نگین کریمی</span>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- فوتر: تماس با ما -->
+      <footer class="contact" id="footer">
+        <h2 class="section-title1">تماس با ما</h2>
+        <div class="contact-content">
+          <!-- کارت: آدرس -->
+          <div class="contact-card">
+            <div class="contact-icon">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+              >
+                <path d="M12 22s7-6.5 7-12a7 7 0 1 0-14 0c0 5.5 7 12 7 12z" />
+                <circle cx="12" cy="10" r="2.5" />
+              </svg>
+            </div>
+            <h3 class="contact-card-title">آدرس</h3>
+            <p>تهران، خیابان ولیعصر، نبش کوچه بهار</p>
+          </div>
+
+          <!-- کارت: تلفن -->
+          <div class="contact-card">
+            <div class="contact-icon">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+              >
+                <path
+                  d="M4 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L14 13l5 2v4a2 2 0 0 1-2 2C9.5 21 3 14.5 3 6a2 2 0 0 1 1-2z"
+                />
+              </svg>
+            </div>
+            <h3 class="contact-card-title">تلفن</h3>
+            <p>۰۲۱-۱۲۳۴۵۶۷۸</p>
+          </div>
+
+          <!-- کارت: ساعت کار -->
+          <div class="contact-card">
+            <div class="contact-icon">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+              >
+                <circle cx="12" cy="12" r="9" />
+                <path d="M12 7v5l4 2" />
+              </svg>
+            </div>
+            <h3 class="contact-card-title">ساعت کار</h3>
+            <p>هر روز ۶ صبح تا ۱۲ شب</p>
+          </div>
+        </div>
+
+        <!-- کِردیت پایین فوتر: لوگو + لینک‌های منو + متن حقوق -->
+        <div class="footer-credits">
+          <img
+            src="./images/logo-medallion-256.webp"
+            alt="کافه آرام"
+            class="footer-logo"
+          />
+
+          <ul class="footer-links">
+            <li><a href="index.html">خانه</a></li>
+            <li><a href="menu.html">منو</a></li>
+            <li><a href="#reviews">نظرات</a></li>
+            <li><a href="#about">درباره ما</a></li>
+            <li><a href="#footer">تماس با ما</a></li>
+          </ul>
+
+          <p class="footer-copyright">
+            © کافه آرام ۱۴۰۵. تمامی حقوق محفوظ است.
+          </p>
+          <p class="footer-tagline">طعم حقیقی قهوه را آرام تجربه کنید.</p>
+        </div>
+      </footer>
+    </div>
+
+    <!-- دکمه شناور برگشت به بالای صفحه -->
+    <a href="#siteBody" class="float" aria-label="برگشت به بالا"
+      ><img
+        src="./images/arrow_upward_24dp_1F1F1F_FILL0_wght400_GRAD0_opsz24.svg"
+        alt=""
+    /></a>
+
+    <!-- دکمه شناور مشاهده منو — همون استایل دکمه اصلی هیرو (نه گرد) -->
+    <a href="menu.html" class="button button-outline float-menu">مشاهده منو</a>
+
+    <script src="./scripts/animations.js"></script>
+    <script src="./scripts/search.js"></script>
+    <script src="./scripts/nav-user.js"></script>
+    <script src="./scripts/cart.js"></script>
+    <script src="./scripts/waves.js" defer></script>
+
+    <script src="./scripts/gallery.js"></script>
+    <script src="./scripts/story-deco.js"></script>
+  </body>
+</html>

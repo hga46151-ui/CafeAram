@@ -1,0 +1,1185 @@
+/* =====================================================================
+   polish.css — لایه‌ی بهبود ظاهر
+   قالب، چیدمان و پالت اصلی دست‌نخورده‌ست. برای برگشتن به ظاهر قبلی
+   کافیه <link> همین فایل رو از صفحه‌ها حذف کنی.
+   ===================================================================== */
+
+:root {
+  --cream: #fbf5ec;
+  --caramel-deep: #8a561b; /* همون brown2، کمی عمیق‌تر برای خوانایی */
+  --caramel-light: #efb769;
+  --line: rgba(85, 51, 24, 0.14);
+  --card-shadow:
+    0 0.2rem 0.6rem rgba(40, 20, 6, 0.12), 0 1.2rem 3rem rgba(40, 20, 6, 0.2);
+}
+
+/* ---------- تایپوگرافی ---------- */
+body,
+button,
+input,
+textarea {
+  font-family: "Vazirmatn", vazir, Tahoma, sans-serif;
+}
+body {
+  -webkit-font-smoothing: antialiased;
+}
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+p {
+  text-wrap: pretty;
+}
+
+::selection {
+  background: var(--brown2);
+  color: #fff;
+}
+
+:focus-visible {
+  outline: 0.25rem solid var(--caramel-light);
+  outline-offset: 0.3rem;
+}
+
+/* ---------- نوبار ---------- */
+.navbar-title {
+  font-size: 2.4rem;
+  letter-spacing: 0;
+}
+.nav-item {
+  font-size: 1.6rem;
+  font-weight: 500;
+}
+.nav-item[aria-current="page"] {
+  color: var(--caramel-light);
+}
+.nav-item[aria-current="page"]::after {
+  transform: scaleX(1);
+}
+
+/* ---------- هیرو ---------- */
+.message {
+  color: var(--cream);
+  font-size: clamp(2.4rem, 4.2vw, 4.8rem);
+  line-height: 1.6;
+  letter-spacing: 0;
+  text-shadow:
+    0 0.2rem 0.4rem rgba(0, 0, 0, 0.5),
+    0 0.8rem 3rem rgba(0, 0, 0, 0.6);
+}
+.message::after {
+  content: "";
+  display: block;
+  width: 7rem;
+  height: 0.3rem;
+  margin: 1.6rem auto 0;
+  border-radius: 1rem;
+  background: var(--brown2);
+}
+.hero-media::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: radial-gradient(
+    ellipse 55% 45% at 50% 55%,
+    rgba(20, 10, 3, 0.6),
+    transparent 75%
+  );
+}
+.button {
+  font-weight: 700;
+  white-space: nowrap;
+}
+.hero-actions {
+  width: max-content;
+  max-width: 94vw;
+}
+.hero-actions .button-outline {
+  background-color: rgba(30, 16, 6, 0.65);
+}
+.hero-actions .button-outline:hover {
+  background-color: var(--white);
+}
+
+/* دکمه‌ی شناور منو روی کارت‌های سفید هم دیده بشه */
+.float-menu {
+  background-color: rgba(52, 30, 13, 0.94);
+  border-color: var(--brown2);
+}
+
+/* ---------- عنوان‌ها، درباره ما، نظرات ---------- */
+.section-title,
+.section-title1 {
+  font-size: 2.8rem;
+}
+.about-text p {
+  font-size: 1.65rem;
+  line-height: 2.1;
+}
+.about-img {
+  border-width: 0.2rem;
+}
+.review-card {
+  display: flex;
+  flex-direction: column;
+  background:
+    linear-gradient(165deg, rgba(255, 255, 255, 0.07), transparent 60%),
+    var(--brown3);
+}
+.review-text {
+  flex: 1;
+}
+.review-stars,
+.review-name {
+  color: var(--caramel-light);
+}
+
+/* ---------- فوتر ---------- */
+.contact {
+  background: linear-gradient(180deg, var(--caramel-deep), #70431a);
+  padding-top: 5rem;
+  position: relative;
+}
+.contact::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -4.3rem;
+  height: 4.4rem;
+  background-color: var(--caramel-deep);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 60' preserveAspectRatio='none'%3E%3Cpath d='M0 30C100 0 200 0 300 30S500 60 600 30V60H0Z' fill='black'/%3E%3C/svg%3E")
+    top center / 60rem 100% repeat-x;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 60' preserveAspectRatio='none'%3E%3Cpath d='M0 30C100 0 200 0 300 30S500 60 600 30V60H0Z' fill='black'/%3E%3C/svg%3E")
+    top center / 60rem 100% repeat-x;
+  pointer-events: none;
+}
+[data-theme="dark"] .contact::before {
+  background-color: #2a1810;
+}
+
+.section-title1 {
+  width: fit-content;
+  margin: 0 auto 3rem;
+  padding: 0 1rem 1.2rem;
+  border-bottom-color: var(--caramel-light);
+}
+.contact-content,
+.footer-credits {
+  max-width: 112rem;
+  margin-inline: auto;
+}
+.contact-card {
+  background-color: rgba(48, 27, 11, 0.38);
+  border: 0.1rem solid rgba(255, 255, 255, 0.22);
+}
+.footer-links a:hover {
+  color: #ffe0b3;
+}
+
+/* ---------- صفحه‌ی منو ---------- */
+.menu {
+  background: linear-gradient(180deg, #a66620 0%, #80501c 100%);
+}
+.menu-tex {
+  font-size: 4rem;
+  letter-spacing: 0;
+}
+.menu h1 .brown {
+  color: #3d2310;
+}
+.menu-eyebrow {
+  letter-spacing: 0;
+  color: #ffe3bd;
+}
+.menu-subtitle {
+  font-size: 1.6rem;
+}
+
+.menu-item {
+  background-color: var(--cream);
+  box-shadow: var(--card-shadow);
+}
+.menu-item-text {
+  flex: 1;
+  background-color: var(--cream);
+}
+.menu-item-text h2 {
+  font-size: 1.7rem;
+}
+.menu-item-text p {
+  line-height: 1.7;
+}
+.menu-item-price {
+  color: var(--caramel-deep);
+  font-variant-numeric: tabular-nums;
+}
+
+.menu-category {
+  max-width: 96rem;
+  margin-top: 5rem;
+}
+.menu-category-title::after {
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--caramel-light),
+    transparent
+  );
+}
+/* هر دسته ۶ آیتم داره؛ سه ستون یعنی ردیف نصفه نمی‌مونه */
+@media (min-width: 601px) {
+  .menu-category .menu-items {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .menu-category .menu-item-image {
+    height: 20rem;
+  }
+}
+
+/* ---------- فرم‌ها ---------- */
+.reservation-box,
+.auth-box {
+  background-color: var(--cream);
+  border: 0.1rem solid rgba(190, 119, 38, 0.6);
+  border-top: 0.5rem solid var(--brown2);
+  padding: 3.2rem 3rem;
+}
+.reservation-label,
+.auth-label {
+  font-weight: 500;
+}
+.reservation-input,
+.auth-input {
+  min-height: 4.8rem;
+  min-width: 0;
+  border: 0.15rem solid rgba(85, 51, 24, 0.3);
+  background-color: #fff;
+}
+.reservation-input:hover,
+.auth-input:hover {
+  border-color: rgba(85, 51, 24, 0.55);
+}
+.reservation-input:focus,
+.auth-input:focus {
+  border-color: var(--brown2);
+  box-shadow: 0 0 0 0.35rem rgba(190, 119, 38, 0.28);
+  transform: none;
+}
+input[type="tel"] {
+  direction: ltr;
+  text-align: right;
+}
+.auth-tab-labels {
+  gap: 0.5rem;
+  padding: 0.5rem;
+  border-radius: 1.6rem;
+  background: rgba(85, 51, 24, 0.09);
+}
+.auth-tab-labels label {
+  opacity: 1;
+  border-radius: 1.2rem;
+  background-color: transparent;
+}
+.auth-tab-labels label:hover {
+  opacity: 1;
+  transform: none;
+}
+.auth-forgot {
+  color: var(--caramel-deep);
+}
+/* رادیوها از دید مخفی‌ان ولی با کیبورد قابل انتخاب می‌مونن */
+.auth-tab-input {
+  display: block;
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+#tab-login:focus-visible ~ .auth-tab-labels label[for="tab-login"],
+#tab-register:focus-visible ~ .auth-tab-labels label[for="tab-register"] {
+  outline: 0.25rem solid var(--brown1);
+}
+
+/* ---------- حالت تاریک ---------- */
+[data-theme="dark"] {
+  color-scheme: dark;
+  --caramel-deep: #e3a563;
+}
+[data-theme="dark"] .message {
+  color: var(--white);
+}
+[data-theme="dark"] .contact {
+  background: linear-gradient(180deg, #2a1810, #1b100a);
+}
+[data-theme="dark"] .contact-card {
+  background-color: rgba(255, 255, 255, 0.04);
+}
+[data-theme="dark"] .menu {
+  background: linear-gradient(180deg, #2a1810, #1b100a);
+}
+[data-theme="dark"] .menu h1 .brown,
+[data-theme="dark"] .menu-eyebrow {
+  color: var(--brown2);
+}
+[data-theme="dark"] .menu-item,
+[data-theme="dark"] .menu-item-text {
+  background-color: #221810;
+}
+[data-theme="dark"] .menu-item {
+  border-color: rgba(212, 146, 74, 0.18);
+}
+[data-theme="dark"] .reservation-box,
+[data-theme="dark"] .auth-box {
+  background-color: #221810;
+}
+[data-theme="dark"] .auth-tab-labels {
+  background: rgba(0, 0, 0, 0.28);
+}
+[data-theme="dark"]
+  :is(#tab-login:not(:checked), #tab-register:not(:checked))
+  ~ .auth-tab-labels
+  label {
+  background-color: transparent;
+}
+[data-theme="dark"]
+  #tab-login:checked
+  ~ .auth-tab-labels
+  label[for="tab-register"],
+[data-theme="dark"]
+  #tab-register:checked
+  ~ .auth-tab-labels
+  label[for="tab-login"] {
+  background-color: transparent;
+}
+[data-theme="dark"]
+  #tab-login:checked
+  ~ .auth-tab-labels
+  label[for="tab-login"],
+[data-theme="dark"]
+  #tab-register:checked
+  ~ .auth-tab-labels
+  label[for="tab-register"] {
+  background-color: var(--brown2);
+  color: #141009;
+}
+
+/* ---------- موبایل: منوی کشویی ---------- */
+@media (max-width: 768px) {
+  /* transform و backdrop-filter روی نوبار، کشوی fixed رو داخلش حبس می‌کرد */
+  .navbar {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    transform: none;
+    animation: fadeIn 0.5s ease forwards;
+  }
+
+  /* دکمه‌ها بالای لایه‌ی تیره بمونن تا بشه منو رو بست */
+  body.nav-open .navbar-actions {
+    position: relative;
+    z-index: 210;
+  }
+
+  .div-nav .nav-item {
+    font-size: 1.7rem;
+    padding: 1.4rem 1.2rem;
+    min-height: 5.2rem;
+  }
+  .div-nav .nav-item::before {
+    width: 2.4rem;
+    text-align: center;
+  }
+  .nav-item[href="index.html"]::before {
+    content: "🏠";
+  }
+  .nav-item[href$="menu.html"]::before {
+    content: "🍽️";
+  }
+  .nav-item[href$="#reviews"]::before {
+    content: "⭐";
+  }
+  .nav-item[href$="#footer"]::before {
+    content: "📍";
+  }
+  .nav-item[href$="#about"]::before {
+    content: "☕";
+  }
+}
+
+@media (max-width: 480px) {
+  .message {
+    font-size: 2.5rem;
+  }
+  .button {
+    font-size: 1.6rem;
+  }
+  .hero-actions {
+    width: min(26rem, 90vw);
+    flex-wrap: nowrap;
+    align-items: stretch;
+  }
+  .hero-actions .button {
+    text-align: center;
+  }
+  .menu-tex {
+    font-size: 3rem;
+  }
+  .reservation-box,
+  .auth-box {
+    padding: 2.4rem 1.8rem;
+  }
+  .reservation-input,
+  .auth-input {
+    font-size: 1.6rem;
+  } /* جلوگیری از زوم iOS */
+}
+
+@media (max-width: 600px) {
+  .menu-category .menu-item {
+    min-height: 9.4rem;
+  }
+  .menu-category .menu-item-text {
+    background: transparent;
+    flex: 1;
+  }
+  .menu > .menu-items .menu-item-text p {
+    font-size: 1.2rem;
+  }
+}
+
+/* =====================================================================
+   نوبار: جزیره‌ی شناور
+   یک گولیِ باریک و جدا از لبه‌ها، با لوگو و اسم کافه سمت راست،
+   لینک‌ها وسط و ثبت‌نام + تم سمت چپ. رنگ‌ها همون قهوه‌ای و کاراملی سایتن.
+   ===================================================================== */
+
+.navbar-title {
+  display: none;
+}
+
+.navbar,
+.navbar.is-scrolled,
+[data-theme="dark"] .navbar,
+[data-theme="dark"] .navbar.is-scrolled {
+  --island: rgba(40, 23, 11, 0.8);
+  position: sticky;
+  top: 1.2rem;
+  width: min(100% - 2.4rem, 104rem);
+  margin: 1.2rem auto 0;
+  padding: 0.8rem 1.2rem 0.8rem 1rem;
+  border: 0.1rem solid rgba(255, 226, 190, 0.16);
+  border-radius: 2.4rem;
+  background: var(--island);
+  box-shadow:
+    0 0.2rem 0.6rem rgba(0, 0, 0, 0.25),
+    0 1.6rem 4rem rgba(0, 0, 0, 0.35),
+    inset 0 0.1rem 0 rgba(255, 255, 255, 0.07);
+}
+.navbar.is-scrolled {
+  --island: rgba(34, 19, 9, 0.94);
+}
+[data-theme="dark"] .navbar {
+  --island: rgba(24, 15, 9, 0.82);
+}
+[data-theme="dark"] .navbar.is-scrolled {
+  --island: rgba(18, 11, 6, 0.95);
+}
+.navbar.is-scrolled .navbar-logo {
+  width: 4.6rem;
+  height: 4.6rem;
+}
+
+.navbar-logo {
+  width: 4.6rem;
+  height: 4.6rem;
+  filter: none;
+}
+.navbar-logo:hover {
+  transform: none;
+  filter: none;
+}
+.navbar-logo-link {
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+  line-height: 1;
+}
+.navbar-logo-link::after {
+  content: "کافه آرام";
+  color: var(--cream);
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+.navbar-actions {
+  gap: 0.8rem;
+}
+
+/* دکمه‌ی تم: آیکونیِ مربعی‌-گرد با توضیح هنگام هاور و فوکوس */
+.theme-toggle,
+.nav-toggle {
+  position: relative;
+  width: 4.4rem;
+  height: 4.4rem;
+  border: 0.1rem solid rgba(255, 226, 190, 0.22);
+  background: transparent;
+  color: var(--cream);
+  box-shadow: none;
+  transition: background-color 150ms ease-out;
+}
+.theme-toggle:hover,
+.nav-toggle:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 226, 190, 0.22);
+  box-shadow: none;
+  transform: none;
+}
+.theme-toggle:active,
+.nav-toggle:active {
+  transform: none;
+  background: rgba(255, 255, 255, 0.16);
+}
+.theme-toggle .theme-icon {
+  transition: transform 200ms ease-out;
+}
+.theme-toggle:hover .theme-icon {
+  transform: rotate(15deg);
+}
+body.nav-open .nav-toggle {
+  transform: none;
+  box-shadow: none;
+  background: rgba(190, 119, 38, 0.3);
+}
+
+.theme-toggle::after {
+  content: attr(aria-label);
+  position: absolute;
+  top: calc(100% + 1.2rem);
+  left: 0;
+  padding: 0.7rem 1.1rem;
+  border: 0.1rem solid rgba(255, 226, 190, 0.18);
+  border-radius: 0.9rem;
+  background: #1c110a;
+  color: var(--cream);
+  font-size: 1.3rem;
+  font-weight: 500;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(-0.4rem);
+  transition:
+    opacity 150ms ease-out,
+    transform 150ms ease-out;
+}
+.theme-toggle:hover::after,
+.theme-toggle:focus-visible::after {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ثبت‌نام / ورود: تنها دکمه‌ی پررنگ نوبار */
+.nav-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.8rem;
+  height: 4.4rem;
+  padding: 0 1.8rem 0 1.4rem;
+  border-radius: 99rem;
+  background: var(--caramel-light);
+  color: #2a1608;
+  font-size: 1.5rem;
+  font-weight: 700;
+  white-space: nowrap;
+  box-shadow: 0 0.2rem 0.8rem rgba(239, 183, 105, 0.22);
+  transition:
+    transform 150ms ease-out,
+    box-shadow 150ms ease-out;
+}
+.nav-cta svg {
+  width: 1.8rem;
+  height: 1.8rem;
+  flex: none;
+}
+.nav-cta:hover {
+  transform: translateY(-0.1rem);
+  box-shadow: 0 0.6rem 1.8rem rgba(239, 183, 105, 0.35);
+}
+.nav-cta:active {
+  transform: none;
+}
+
+/* دسکتاپ و تبلت: سه ستون — برند | لینک‌ها | عملیات */
+@media (min-width: 769px) {
+  .navbar,
+  .navbar.is-scrolled,
+  [data-theme="dark"] .navbar,
+  [data-theme="dark"] .navbar.is-scrolled {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    column-gap: 1.6rem;
+    border-radius: 99rem;
+    backdrop-filter: blur(1.6rem) saturate(150%);
+    -webkit-backdrop-filter: blur(1.6rem) saturate(150%);
+  }
+  .navbar-inner {
+    display: contents;
+  }
+  .h1-navbar {
+    grid-column: 1;
+    grid-row: 1;
+  }
+  .div-nav {
+    grid-column: 2;
+    grid-row: 1;
+    justify-content: center;
+    flex-wrap: nowrap;
+    gap: 0.4rem;
+  }
+  .navbar-actions {
+    grid-column: 3;
+    grid-row: 1;
+  }
+
+  .nav-item {
+    position: relative;
+    isolation: isolate;
+    display: inline-flex;
+    align-items: center;
+    height: 4.4rem;
+    padding: 0 1.8rem;
+    border-radius: 99rem;
+    font-size: 1.55rem;
+    font-weight: 500;
+    color: rgba(251, 245, 236, 0.78);
+    transition: color 150ms ease-out;
+  }
+  .nav-item::before,
+  .nav-item::after {
+    all: unset;
+  }
+  .nav-item::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    background: rgba(255, 255, 255, 0.1);
+    opacity: 0;
+    transition: opacity 150ms ease-out;
+  }
+  .nav-item:hover {
+    color: #fff;
+  }
+  .nav-item:hover::before {
+    opacity: 1;
+  }
+  .nav-item[aria-current="page"] {
+    color: #ffd9a3;
+  }
+  .nav-item[aria-current="page"]::before {
+    opacity: 1;
+    background: rgba(190, 119, 38, 0.3);
+  }
+}
+
+/* موبایل: همون جزیره، فشرده‌تر؛ منوی کشویی دست‌نخورده */
+@media (max-width: 768px) {
+  .navbar,
+  .navbar.is-scrolled,
+  [data-theme="dark"] .navbar,
+  [data-theme="dark"] .navbar.is-scrolled {
+    top: 0.8rem;
+    width: calc(100% - 1.6rem);
+    margin-top: 0.8rem;
+    padding: 0.6rem 0.8rem 0.6rem 0.6rem;
+    border-radius: 2.2rem;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+  .navbar {
+    --island: rgba(40, 23, 11, 0.94);
+  }
+  .navbar-logo,
+  .navbar.is-scrolled .navbar-logo {
+    width: 4.2rem;
+    height: 4.2rem;
+  }
+  .navbar-logo-link::after {
+    font-size: 1.8rem;
+  }
+  .theme-toggle,
+  .nav-toggle {
+    width: 4.4rem;
+    height: 4.4rem;
+  }
+  .theme-toggle::after {
+    display: none;
+  }
+  .nav-cta {
+    width: 4.4rem;
+    padding: 0;
+    background: transparent;
+    color: var(--caramel-light);
+    border: 0.1rem solid rgba(239, 183, 105, 0.45);
+    box-shadow: none;
+  }
+  .nav-cta-label {
+    position: absolute;
+    width: 0.1rem;
+    height: 0.1rem;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .div-nav {
+    padding-top: 9rem;
+  }
+}
+@media (max-width: 380px) {
+  .navbar-logo-link::after {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .navbar {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+  .nav-item,
+  .nav-item::before,
+  .nav-cta,
+  .theme-toggle,
+  .theme-toggle::after,
+  .theme-toggle .theme-icon {
+    transition: none;
+  }
+}
+
+/* ---------- دکور تزئینی فوتر: موقعیت، ساعت، تلفن، ایمیل، فنجان، دانه قهوه ---------- */
+.contact {
+  isolation: isolate;
+}
+.contact > :not(.footer-deco) {
+  position: relative;
+  z-index: 1;
+}
+
+.footer-deco {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden; /* دکور هرگز اسکرول افقی نمی‌سازد */
+  pointer-events: none;
+  color: #fbf5ec;
+}
+[data-theme="dark"] .footer-deco {
+  color: var(--caramel-light, #efb769);
+}
+
+.fd {
+  --o: 0.3;
+  position: absolute;
+  width: var(--s, 4.8rem);
+  height: var(--s, 4.8rem);
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0;
+  animation:
+    fd-in 300ms cubic-bezier(0.16, 1, 0.3, 1) forwards,
+    var(--anim, fd-drift) var(--dur, 10s) ease-in-out var(--delay, 0s) infinite
+      alternate;
+  animation-play-state: paused;
+  will-change: transform;
+}
+.contact.is-live .fd,
+.contact.is-live .fd .minute,
+.contact.is-live .fd .waves,
+.contact.is-live .fd .steam {
+  animation-play-state: running;
+}
+
+.fd-bean use {
+  fill: rgba(251, 245, 236, 0.06);
+}
+.fd-star {
+  --s: 2.2rem;
+  --o: 0.45;
+  --anim: fd-twinkle;
+  stroke-width: 1.8;
+}
+.fd-pin {
+  --anim: fd-hover;
+}
+.fd-clock .minute {
+  transform-box: view-box;
+  transform-origin: 32px 32px;
+  animation: fd-tick 24s linear infinite;
+  animation-play-state: paused;
+}
+.fd-phone .waves {
+  animation: fd-ring 2.4s ease-in-out infinite alternate;
+  animation-play-state: paused;
+}
+.fd-cup .steam {
+  animation: fd-ring 3s ease-in-out infinite alternate;
+  animation-play-state: paused;
+}
+
+/* حاشیه چپ */
+.a1 {
+  --s: 5rem;
+  --dur: 9s;
+  top: 6%;
+  left: 1%;
+}
+.a2 {
+  --s: 4.6rem;
+  --dur: 11s;
+  --delay: -3s;
+  top: 24%;
+  left: 2%;
+}
+.a3 {
+  --s: 3.2rem;
+  --r: 25deg;
+  --dur: 10s;
+  top: 42%;
+  left: 1%;
+}
+.a4 {
+  top: 54%;
+  left: 4%;
+  --dur: 4s;
+}
+.a5 {
+  --s: 4.6rem;
+  --dur: 12s;
+  --delay: -4s;
+  top: 66%;
+  left: 1%;
+}
+.a6 {
+  --s: 3rem;
+  --r: -50deg;
+  --dur: 9s;
+  --delay: -2s;
+  top: 86%;
+  left: 3%;
+}
+/* حاشیه راست */
+.b1 {
+  --s: 4.8rem;
+  --dur: 10s;
+  top: 8%;
+  right: 1%;
+}
+.b2 {
+  --s: 3.4rem;
+  --r: 40deg;
+  --dur: 11s;
+  --delay: -5s;
+  top: 26%;
+  right: 2%;
+}
+.b3 {
+  --s: 4.4rem;
+  --dur: 9s;
+  --delay: -2s;
+  top: 40%;
+  right: 1%;
+}
+.b4 {
+  top: 58%;
+  right: 4%;
+  --dur: 5s;
+  --delay: -1s;
+}
+.b5 {
+  --s: 4.4rem;
+  --dur: 12s;
+  --delay: -6s;
+  top: 68%;
+  right: 1%;
+}
+.b6 {
+  --s: 3.2rem;
+  --r: -30deg;
+  --dur: 10s;
+  --delay: -3s;
+  top: 88%;
+  right: 3%;
+}
+/* بین عنوان و کارت‌ها / پایین (کوچک) */
+.gap {
+  --s: 2.4rem;
+  --o: 0.25;
+}
+.g1 {
+  --r: 20deg;
+  top: 84%;
+  left: 30%;
+  --dur: 10s;
+}
+.g2 {
+  --s: 1.8rem;
+  top: 88%;
+  left: 50%;
+  --dur: 4.5s;
+}
+.g3 {
+  --r: -35deg;
+  top: 83%;
+  right: 30%;
+  --dur: 11s;
+  --delay: -3s;
+}
+
+.far {
+  display: none;
+}
+@media (min-width: 1700px) {
+  .far {
+    display: block;
+  }
+  .f1 {
+    --s: 6rem;
+    --dur: 11s;
+    top: 14%;
+    left: 9%;
+  }
+  .f2 {
+    --s: 3.8rem;
+    --r: 30deg;
+    --dur: 10s;
+    top: 36%;
+    left: 11%;
+  }
+  .f3 {
+    --s: 5rem;
+    --dur: 12s;
+    --delay: -3s;
+    top: 58%;
+    left: 8%;
+  }
+  .f4 {
+    top: 78%;
+    left: 12%;
+    --dur: 5s;
+    --delay: -2s;
+  }
+  .f5 {
+    --s: 5rem;
+    --dur: 10s;
+    --delay: -2s;
+    top: 12%;
+    right: 9%;
+  }
+  .f6 {
+    --s: 3.6rem;
+    --r: -45deg;
+    --dur: 11s;
+    --delay: -4s;
+    top: 34%;
+    right: 11%;
+  }
+  .f7 {
+    --s: 5rem;
+    --dur: 9s;
+    --delay: -5s;
+    top: 56%;
+    right: 8%;
+  }
+  .f8 {
+    top: 80%;
+    right: 12%;
+    --dur: 4.5s;
+    --delay: -1s;
+  }
+}
+
+@media (max-width: 1299px) {
+  .fd {
+    --s: 3.4rem;
+  }
+  .fd-star {
+    --s: 1.8rem;
+  }
+  .a2,
+  .a5,
+  .b3,
+  .b5,
+  .a6,
+  .b6 {
+    display: none;
+  }
+}
+@media (max-width: 767px) {
+  .a1 {
+    --s: 3.4rem;
+    top: 1.5%;
+    left: 2%;
+  }
+  .b1 {
+    --s: 3.4rem;
+    top: 1.5%;
+    right: 2%;
+  }
+  .a3 {
+    --s: 2.4rem;
+    top: 94%;
+    left: 4%;
+  }
+  .b2,
+  .a4,
+  .b4,
+  .g1,
+  .g2,
+  .g3 {
+    display: none;
+  }
+  .b3 {
+    display: block;
+    --s: 3rem;
+    top: 95%;
+    right: 4%;
+  }
+  .a2,
+  .a5 {
+    display: none;
+  }
+}
+
+@keyframes fd-in {
+  to {
+    opacity: var(--o, 0.3);
+  }
+}
+@keyframes fd-drift {
+  from {
+    transform: translateY(0) rotate(var(--r, 0deg));
+  }
+  to {
+    transform: translateY(-1.1rem) rotate(calc(var(--r, 0deg) + 5deg));
+  }
+}
+@keyframes fd-hover {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(-1rem);
+  }
+}
+@keyframes fd-twinkle {
+  from {
+    transform: scale(0.8) rotate(0deg);
+    opacity: 0.15;
+  }
+  to {
+    transform: scale(1.15) rotate(20deg);
+    opacity: var(--o, 0.45);
+  }
+}
+@keyframes fd-tick {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes fd-ring {
+  from {
+    opacity: 0.25;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fd,
+  .fd .minute,
+  .fd .waves,
+  .fd .steam {
+    animation: none;
+  }
+  .fd {
+    opacity: var(--o, 0.3);
+    transform: rotate(var(--r, 0deg));
+  }
+}
+
+/* =====================================================================
+   حذف نوار اضافه‌ی پشت نوبار
+   نوبار شناور (جزیره) قبلاً جای خودش را در جریان صفحه می‌گرفت و پشتش
+   رنگ زمینه‌ی کلی سایت (قهوه‌ای تیره) دیده می‌شد. حالا فضای نوبار از
+   جریان صفحه کم و به‌جایش به padding اولین بخش اضافه می‌شود؛ پس
+   پس‌زمینه‌ی خود صفحه تا بالاترین نقطه ادامه دارد و جای محتوا عوض نمی‌شود.
+   (صفحه‌ی اصلی از قبل با hero-media همین‌طور بود.)
+   ===================================================================== */
+:root {
+  --nav-space: 7.6rem; /* ارتفاع نوبار + فاصله‌ی بالایش */
+}
+@media (max-width: 768px) {
+  :root {
+    --nav-space: 6.6rem;
+  }
+}
+
+.site-body > .navbar,
+.site-body > .navbar.is-scrolled,
+[data-theme="dark"] .site-body > .navbar,
+[data-theme="dark"] .site-body > .navbar.is-scrolled {
+  /* specificity بالا: در تم تاریک shorthand مارجین .is-scrolled این را صفر می‌کرد
+     و با اولین اسکرول کل صفحه ۷۶px می‌پرید */
+  margin-bottom: calc(-1 * var(--nav-space));
+}
+.site-body > main > .menu {
+  padding-top: var(--nav-space);
+}
+.site-body > main.reservation,
+.site-body > main.auth {
+  padding-top: calc(4rem + var(--nav-space));
+  min-height: calc(70vh + var(--nav-space));
+}
+
+/* =====================================================================
+   فونت Morabba — فقط بخش‌های درخواستی
+   نوار ناوبری در تمام صفحات + عنوان گالری + عنوان صفحه منو
+   ===================================================================== */
+@font-face {
+  font-family: "Morabba";
+  src: url("../fonts/Morabba-Regular.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+/* فقط نوشته‌ی «کافه آرام» در سمت راست نوبار */
+.navbar .navbar-logo-link::after {
+  font-family: "Morabba", "Vazirmatn", Tahoma, sans-serif;
+}
+
+/* عنوان «لحظه‌هایی از آرام» در گالری صفحه اصلی
+   specificity بالاتر تا با gallery.css تداخل نداشته باشد. */
+.gallery .gallery-title {
+  font-family: "Morabba", "Vazirmatn", Tahoma, sans-serif;
+}
+
+/* عنوان «منو کافه آرام» در صفحه منو */
+.menu .menu-tex {
+  font-family: "Morabba", "Vazirmatn", Tahoma, sans-serif;
+}
+
+/* عنوان دسته‌بندی‌های منو: قهوه، نوشیدنی سرد، دسر و صبحانه */
+.menu-content .menu-category-title {
+  font-family: "Morabba", "Vazirmatn", Tahoma, sans-serif;
+}

@@ -1,0 +1,1070 @@
+/* =====================================================================
+   گالری «لحظه‌هایی از آرام» — چیدمان ادیتوریال نامتقارن
+   فقط همین فایل استایل گالری و لایت‌باکس را مدیریت می‌کند.
+   سه چیدمان مجزا: دسکتاپ (≥1000px)، تبلت (600–999px)، موبایل (<600px).
+   ===================================================================== */
+
+.gallery {
+  --g-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --g-ease-in: cubic-bezier(0.7, 0, 0.84, 0);
+  --g-gap: 1.6rem;
+  --g-radius: 1.4rem;
+
+  /* موج بالا روی پایین هیرو سوار می‌شود: نه خط صاف می‌ماند، نه نواری بین هیرو و گالری */
+  margin-top: calc(-1 * var(--wave-h));
+  padding: calc(8rem + var(--wave-h)) 2.4rem 10rem;
+  scroll-margin-top: 9rem;
+  overflow: hidden; /* هیچ‌چیز از گالری نباید اسکرول افقی بسازد */
+}
+
+/* پس‌زمینه گالری روی لایه جدا؛ لبه‌های بالا و پایین موجی‌اند، نه خط صاف */
+.gallery {
+  --wave-top: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 60' preserveAspectRatio='none'%3E%3Cpath d='M0 30C100 0 200 0 300 30S500 60 600 30V60H0Z' fill='black'/%3E%3C/svg%3E");
+  --wave-bottom: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 60' preserveAspectRatio='none'%3E%3Cpath d='M0 30C100 60 200 60 300 30S500 0 600 30V0H0Z' fill='black'/%3E%3C/svg%3E");
+  --wave-h: 5rem;
+}
+
+.gallery::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-color: var(--brown3);
+  -webkit-mask-image:
+    var(--wave-top), linear-gradient(#000, #000), var(--wave-bottom);
+  mask-image: var(--wave-top), linear-gradient(#000, #000), var(--wave-bottom);
+  -webkit-mask-size:
+    60rem var(--wave-h),
+    100% calc(100% - 2 * var(--wave-h) + 0.2rem),
+    60rem var(--wave-h);
+  mask-size:
+    60rem var(--wave-h),
+    100% calc(100% - 2 * var(--wave-h) + 0.2rem),
+    60rem var(--wave-h);
+  -webkit-mask-position:
+    top center,
+    center,
+    bottom center;
+  mask-position:
+    top center,
+    center,
+    bottom center;
+  -webkit-mask-repeat: repeat-x, no-repeat, repeat-x;
+  mask-repeat: repeat-x, no-repeat, repeat-x;
+  pointer-events: none;
+}
+
+[data-theme="dark"] .gallery::before {
+  background-color: #1e1208;
+}
+
+/* ---------- عنوان ---------- */
+.gallery-head {
+  max-width: 64rem;
+  margin: 0 auto 4rem;
+  text-align: center;
+}
+
+.gallery-eyebrow {
+  margin: 0 0 0.8rem;
+  color: var(--caramel-light, #efb769);
+  font-size: 1.25rem;
+  letter-spacing: 0.32em;
+  text-indent: 0.32em; /* وسط‌چین بصری با درنظرگرفتن فاصله حروف */
+}
+
+.gallery-title {
+  margin: 0;
+  color: var(--white);
+  font-family: vazir-bold, vazir, "Vazirmatn", Arial, sans-serif;
+  font-size: clamp(2.4rem, 1.9rem + 1.4vw, 3.6rem);
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.gallery-desc {
+  margin: 0.8rem 0 0;
+  color: rgba(251, 245, 236, 0.78);
+  font-size: clamp(1.4rem, 1.3rem + 0.3vw, 1.7rem);
+  line-height: 1.9;
+}
+
+/* ---------- شبکه: دسکتاپ (۱۲ ستون × ۸ ردیف) ---------- */
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  grid-template-rows: repeat(8, minmax(0, 1fr));
+  gap: var(--g-gap);
+  aspect-ratio: 12 / 7.4;
+  max-width: 112rem;
+  margin: 0 auto;
+}
+
+.gallery-item--1 {
+  grid-area: 1 / 1 / span 8 / span 5;
+  --pos: 28% 40%;
+}
+.gallery-item--2 {
+  grid-area: 1 / 6 / span 5 / span 4;
+  --pos: 50% 55%;
+}
+.gallery-item--3 {
+  grid-area: 1 / 10 / span 3 / span 3;
+  --pos: 50% 40%;
+}
+.gallery-item--4 {
+  grid-area: 4 / 10 / span 2 / span 3;
+  --pos: 50% 88%;
+}
+.gallery-item--5 {
+  grid-area: 6 / 6 / span 3 / span 3;
+  --pos: 50% 55%;
+}
+.gallery-item--6 {
+  grid-area: 6 / 9 / span 3 / span 4;
+  --pos: 50% 62%;
+}
+
+/* ---------- کارت ---------- */
+.gallery-item {
+  position: relative;
+  display: block;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  border-radius: var(--g-radius);
+  background-color: rgba(0, 0, 0, 0.18);
+  -webkit-tap-highlight-color: transparent;
+  cursor: zoom-in;
+}
+
+.gallery-item img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* برش، نه کشیدگی: نسبت تصویر حفظ می‌شود */
+  object-position: var(--pos, 50% 50%);
+  display: block;
+  transition: transform 300ms var(--g-ease-out);
+}
+
+/* لایه تیره ملایم */
+.gallery-item::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(26, 14, 6, 0.4);
+  opacity: 0;
+  transition: opacity 200ms var(--g-ease-out);
+  pointer-events: none;
+}
+
+/* آیکن مشاهده */
+.gallery-item-icon {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 4.8rem;
+  height: 4.8rem;
+  border-radius: 50%;
+  color: var(--white);
+  background: rgba(26, 14, 6, 0.45);
+  border: 0.1rem solid rgba(255, 255, 255, 0.55);
+  transform: translate(-50%, calc(-50% + 0.6rem));
+  opacity: 0;
+  transition:
+    opacity 200ms var(--g-ease-out),
+    transform 200ms var(--g-ease-out);
+  pointer-events: none;
+}
+
+.gallery-item:focus-visible {
+  outline: 0.25rem solid var(--caramel-light, #efb769);
+  outline-offset: 0.3rem;
+}
+
+/* هاور فقط روی دستگاه‌هایی که واقعاً هاور دارند */
+@media (hover: hover) and (pointer: fine) {
+  .gallery-item:hover img,
+  .gallery-item:focus-visible img {
+    transform: scale(1.05);
+  }
+
+  .gallery-item:hover::after,
+  .gallery-item:focus-visible::after,
+  .gallery-item:hover .gallery-item-icon,
+  .gallery-item:focus-visible .gallery-item-icon {
+    opacity: 1;
+  }
+
+  .gallery-item:hover .gallery-item-icon,
+  .gallery-item:focus-visible .gallery-item-icon {
+    transform: translate(-50%, -50%);
+  }
+}
+
+/* لمسی: به‌جای هاور، یک نشان کوچک ثابت گوشه کارت */
+@media (hover: none), (pointer: coarse) {
+  .gallery-item-icon {
+    left: 0.8rem;
+    top: auto;
+    bottom: 0.8rem;
+    width: 3.2rem;
+    height: 3.2rem;
+    opacity: 1;
+    transform: none;
+    background: rgba(26, 14, 6, 0.5);
+  }
+
+  .gallery-item-icon svg {
+    width: 1.8rem;
+    height: 1.8rem;
+  }
+
+  .gallery-item:active img {
+    transform: scale(1.03);
+  }
+}
+
+/* ---------- ورود هنگام اسکرول (فقط وقتی JS آماده است) ---------- */
+.gallery-grid.is-armed .gallery-item {
+  opacity: 0;
+  transform: translateY(1.2rem);
+  transition:
+    opacity 300ms var(--g-ease-out),
+    transform 300ms var(--g-ease-out);
+}
+
+.gallery-grid.is-armed .gallery-item.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* ---------- تبلت (۶ ستون × ۶ ردیف) ---------- */
+@media (max-width: 999px) {
+  .gallery {
+    --wave-h: 4rem;
+    --g-gap: 1.2rem;
+    --g-radius: 1.2rem;
+    padding: calc(6rem + var(--wave-h)) 2rem 8rem;
+  }
+
+  .gallery-head {
+    margin-bottom: 3.2rem;
+  }
+
+  .gallery-grid {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    grid-template-rows: repeat(6, minmax(0, 1fr));
+    aspect-ratio: 6 / 5.4;
+    max-width: 76rem;
+  }
+
+  .gallery-item--1 {
+    grid-area: 1 / 1 / span 4 / span 4;
+    --pos: 30% 40%;
+  }
+  .gallery-item--2 {
+    grid-area: 1 / 5 / span 2 / span 2;
+  }
+  .gallery-item--3 {
+    grid-area: 3 / 5 / span 2 / span 2;
+  }
+  .gallery-item--4 {
+    grid-area: 5 / 1 / span 2 / span 2;
+    --pos: 50% 85%;
+  }
+  .gallery-item--5 {
+    grid-area: 5 / 3 / span 2 / span 2;
+  }
+  .gallery-item--6 {
+    grid-area: 5 / 5 / span 2 / span 2;
+    --pos: 62% 62%;
+  }
+}
+
+/* ---------- موبایل (۲ ستون × ۱۰ ردیف) ---------- */
+@media (max-width: 599px) {
+  .gallery {
+    --wave-h: 3rem;
+    --g-gap: 0.8rem;
+    --g-radius: 1rem;
+    padding: calc(4.4rem + var(--wave-h)) 1.2rem 6rem;
+  }
+
+  .gallery-head {
+    margin-bottom: 2rem;
+  }
+
+  .gallery-eyebrow {
+    font-size: 1.1rem;
+    margin-bottom: 0.4rem;
+  }
+
+  .gallery-desc {
+    margin-top: 0.4rem;
+    line-height: 1.7;
+  }
+
+  .gallery-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: repeat(10, minmax(0, 1fr));
+    aspect-ratio: 1 / 1.42;
+  }
+
+  .gallery-item--1 {
+    grid-area: 1 / 1 / span 4 / span 2;
+    --pos: 50% 36%;
+  }
+  .gallery-item--2 {
+    grid-area: 5 / 1 / span 4 / span 1;
+    --pos: 45% 55%;
+  }
+  .gallery-item--3 {
+    grid-area: 5 / 2 / span 2 / span 1;
+  }
+  .gallery-item--4 {
+    grid-area: 7 / 2 / span 2 / span 1;
+    --pos: 50% 85%;
+  }
+  .gallery-item--5 {
+    grid-area: 9 / 1 / span 2 / span 1;
+  }
+  .gallery-item--6 {
+    grid-area: 9 / 2 / span 2 / span 1;
+    --pos: 60% 62%;
+  }
+}
+
+/* ---------- دکور تم قهوه (تزئینی، پشت تصاویر) ---------- */
+.gallery {
+  position: relative;
+  isolation: isolate;
+}
+
+.gallery-head,
+.gallery-grid {
+  position: relative;
+  z-index: 1;
+}
+
+.gallery-deco {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+  color: var(--caramel-light, #efb769);
+}
+
+.deco {
+  position: absolute;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0;
+  animation:
+    deco-in 300ms var(--g-ease-out) forwards,
+    deco-drift var(--dur, 9s) ease-in-out var(--delay, 0s) infinite alternate;
+  animation-play-state: paused;
+  will-change: transform;
+}
+
+.gallery.is-live .deco {
+  animation-play-state: running;
+}
+
+.deco-bean {
+  width: var(--s, 4.4rem);
+  height: var(--s, 4.4rem);
+  --o: 0.42;
+}
+.deco-bean use {
+  fill: rgba(239, 183, 105, 0.07);
+}
+.deco-leaf {
+  width: 7rem;
+  height: 11rem;
+  --o: 0.34;
+}
+.deco-cup {
+  width: clamp(9rem, 9vw, 14rem);
+  --o: 0.38;
+}
+.deco-cup svg {
+  display: block;
+  width: 100%;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.deco-cup .steam {
+  width: 70%;
+  margin: 0 auto -0.4rem;
+  overflow: visible;
+}
+.deco-cup .steam path {
+  opacity: 0;
+  animation: deco-steam 5s ease-out infinite;
+  animation-play-state: paused;
+}
+.gallery.is-live .deco-cup .steam path {
+  animation-play-state: running;
+}
+.deco-cup .steam .w2 {
+  animation-delay: 1.6s;
+}
+.deco-cup .steam .w3 {
+  animation-delay: 3.2s;
+}
+
+/* مکان‌ها: حاشیه‌های دو طرف شبکه و گوشه‌های بالا/پایین */
+.d1 {
+  --s: 4.8rem;
+  --r: -18deg;
+  --dur: 9s;
+  top: 7%;
+  left: 6%;
+}
+.d2 {
+  --s: 3.6rem;
+  --r: 32deg;
+  --dur: 11s;
+  --delay: -3s;
+  top: 12%;
+  right: 7%;
+}
+.d3 {
+  --s: 3.2rem;
+  --r: 70deg;
+  --dur: 10s;
+  --delay: -5s;
+  top: 66%;
+  left: 4%;
+}
+.d4 {
+  --s: 5.2rem;
+  --r: -40deg;
+  --dur: 12s;
+  --delay: -2s;
+  top: 48%;
+  right: 4%;
+}
+.d5 {
+  --s: 3.4rem;
+  --r: 15deg;
+  --dur: 8s;
+  --delay: -6s;
+  bottom: 5%;
+  right: 15%;
+}
+.d6 {
+  --s: 4rem;
+  --r: -60deg;
+  --dur: 10s;
+  --delay: -4s;
+  bottom: 4%;
+  left: 13%;
+}
+.l1 {
+  --r: -24deg;
+  --dur: 12s;
+  --delay: -2s;
+  top: 27%;
+  left: 3%;
+}
+.l2 {
+  --r: 24deg;
+  --dur: 13s;
+  --delay: -7s;
+  bottom: 21%;
+  right: 3%;
+  transform: scaleX(-1);
+}
+.c1 {
+  --r: 0deg;
+  --dur: 10s;
+  top: 41%;
+  left: 4%;
+}
+
+/* --- تراکم بیشتر --- */
+.d7 {
+  --s: 3rem;
+  --r: 25deg;
+  --dur: 10s;
+  --delay: -1s;
+  top: 22%;
+  left: 12%;
+}
+.d8 {
+  --s: 3.8rem;
+  --r: -50deg;
+  --dur: 9s;
+  --delay: -4s;
+  top: 30%;
+  right: 11%;
+}
+.d9 {
+  --s: 2.8rem;
+  --r: 80deg;
+  --dur: 11s;
+  --delay: -8s;
+  top: 58%;
+  left: 10%;
+}
+.d10 {
+  --s: 4.2rem;
+  --r: 10deg;
+  --dur: 12s;
+  --delay: -3s;
+  top: 74%;
+  right: 9%;
+}
+.d11 {
+  --s: 3rem;
+  --r: -30deg;
+  --dur: 8s;
+  --delay: -5s;
+  top: 3%;
+  left: 20%;
+}
+.d12 {
+  --s: 3.4rem;
+  --r: 55deg;
+  --dur: 10s;
+  --delay: -7s;
+  top: 4%;
+  right: 21%;
+}
+.d13 {
+  --s: 2.8rem;
+  --r: -75deg;
+  --dur: 9s;
+  --delay: -2s;
+  bottom: 3%;
+  left: 28%;
+}
+.d14 {
+  --s: 3.6rem;
+  --r: 40deg;
+  --dur: 11s;
+  --delay: -6s;
+  bottom: 2%;
+  right: 30%;
+}
+.d15 {
+  --s: 2.6rem;
+  --r: 5deg;
+  --dur: 10s;
+  --delay: -9s;
+  top: 40%;
+  right: 15%;
+}
+.d16 {
+  --s: 3.2rem;
+  --r: -15deg;
+  --dur: 12s;
+  --delay: -1s;
+  top: 86%;
+  left: 6%;
+}
+.l3 {
+  --r: 18deg;
+  --dur: 13s;
+  --delay: -4s;
+  top: 55%;
+  right: 2%;
+  width: 5.4rem;
+  height: 8.4rem;
+}
+.l4 {
+  --r: -14deg;
+  --dur: 12s;
+  --delay: -9s;
+  bottom: 3%;
+  left: 2%;
+  width: 5.4rem;
+  height: 8.4rem;
+}
+.c2 {
+  --r: 0deg;
+  --dur: 11s;
+  --delay: -5s;
+  bottom: 15%;
+  right: 4%;
+  transform: scaleX(-1);
+}
+.deco-ring {
+  width: 14rem;
+  height: 14rem;
+  --o: 0.2;
+  stroke-width: 1;
+}
+.r1 {
+  --r: 0deg;
+  --dur: 14s;
+  top: 14%;
+  left: 1%;
+}
+.r2 {
+  --r: 0deg;
+  --dur: 15s;
+  --delay: -6s;
+  bottom: 12%;
+  right: 0.5%;
+  width: 17rem;
+  height: 17rem;
+}
+.deco-spark {
+  width: 1.8rem;
+  height: 1.8rem;
+  --o: 0.5;
+  stroke-width: 1.2;
+  animation:
+    deco-in 300ms var(--g-ease-out) forwards,
+    deco-twinkle var(--dur, 4s) ease-in-out var(--delay, 0s) infinite;
+  animation-play-state: paused;
+}
+.gallery.is-live .deco-spark {
+  animation-play-state: running;
+}
+.k1 {
+  top: 9%;
+  left: 15%;
+  --dur: 4s;
+}
+.k2 {
+  top: 16%;
+  right: 16%;
+  --dur: 5s;
+  --delay: -2s;
+}
+.k3 {
+  top: 38%;
+  left: 9%;
+  --dur: 4.5s;
+  --delay: -1s;
+}
+.k4 {
+  top: 47%;
+  right: 8%;
+  --dur: 5.5s;
+  --delay: -3s;
+}
+.k5 {
+  top: 68%;
+  left: 15%;
+  --dur: 4s;
+  --delay: -2.5s;
+}
+.k6 {
+  top: 80%;
+  right: 14%;
+  --dur: 5s;
+  --delay: -1s;
+}
+.k7 {
+  bottom: 6%;
+  left: 22%;
+  --dur: 4.5s;
+  --delay: -3s;
+}
+.k8 {
+  bottom: 7%;
+  right: 23%;
+  --dur: 5s;
+  --delay: -4s;
+}
+
+@keyframes deco-twinkle {
+  0%,
+  100% {
+    opacity: 0.15;
+    transform: scale(0.8) rotate(0deg);
+  }
+  50% {
+    opacity: var(--o, 0.5);
+    transform: scale(1.15) rotate(45deg);
+  }
+}
+
+@keyframes deco-in {
+  to {
+    opacity: var(--o, 0.28);
+  }
+}
+
+@keyframes deco-drift {
+  from {
+    transform: translateY(0) rotate(var(--r, 0deg));
+  }
+  to {
+    transform: translateY(-1.4rem) rotate(calc(var(--r, 0deg) + 6deg));
+  }
+}
+
+@keyframes deco-steam {
+  0% {
+    opacity: 0;
+    transform: translateY(0.8rem);
+  }
+  35% {
+    opacity: 0.85;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-1.6rem);
+  }
+}
+
+/* فضای کم: فنجان و برگ‌ها فقط روی صفحه‌های عریض */
+@media (max-width: 1199px) {
+  .deco-leaf,
+  .deco-cup,
+  .deco-ring {
+    display: none;
+  }
+}
+
+/* تبلت: چند دانه کوچک در حاشیه‌ها */
+@media (max-width: 999px) {
+  .d3,
+  .d4,
+  .d7,
+  .d8,
+  .d9,
+  .d10,
+  .d15,
+  .d16,
+  .k3,
+  .k4,
+  .k5,
+  .k6 {
+    display: none;
+  }
+  .d11 {
+    top: 2%;
+    left: 22%;
+    --s: 2.6rem;
+  }
+  .d12 {
+    top: 2.5%;
+    right: 22%;
+    --s: 2.6rem;
+  }
+  .d1 {
+    top: 3%;
+    left: 5%;
+    --s: 3.6rem;
+  }
+  .d2 {
+    top: 4%;
+    right: 6%;
+    --s: 3rem;
+  }
+}
+
+/* موبایل: فقط دو دانه کنار عنوان و دو دانه گوشه پایین، بدون اشغال فضا */
+@media (max-width: 599px) {
+  .d11 {
+    top: 1.4rem;
+    left: 22%;
+    --s: 2.2rem;
+  }
+  .d12 {
+    top: 1.8rem;
+    right: 24%;
+    --s: 2.2rem;
+  }
+  .d13 {
+    bottom: 1.6%;
+    left: 28%;
+    --s: 2.2rem;
+  }
+  .d14 {
+    bottom: 1.4%;
+    right: 28%;
+    --s: 2.4rem;
+  }
+  .k1 {
+    top: 3.2rem;
+    left: 12%;
+  }
+  .k2 {
+    top: 3rem;
+    right: 13%;
+  }
+  .k7 {
+    bottom: 4%;
+    left: 18%;
+  }
+  .k8 {
+    bottom: 4%;
+    right: 18%;
+  }
+  .d5 {
+    right: 6%;
+    bottom: 1.2%;
+    --s: 2.6rem;
+  }
+  .d6 {
+    left: 6%;
+    bottom: 1%;
+    --s: 2.8rem;
+  }
+  .d1 {
+    top: 1.8rem;
+    left: 3%;
+    --s: 2.6rem;
+  }
+  .d2 {
+    top: 2.2rem;
+    right: 4%;
+    --s: 2.4rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .deco {
+    animation: none;
+    opacity: var(--o, 0.28);
+  }
+  .deco-cup .steam path {
+    animation: none;
+    opacity: 0.5;
+  }
+  .deco-spark {
+    animation: none;
+    opacity: var(--o, 0.5);
+  }
+}
+
+/* ---------- لایت‌باکس ---------- */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  display: grid;
+  place-items: center;
+  padding: 6.4rem 1.2rem 5.6rem;
+  background: rgba(20, 11, 5, 0.94);
+  opacity: 0;
+  visibility: hidden;
+  overscroll-behavior: contain;
+  touch-action: pan-y pinch-zoom;
+  transition:
+    opacity 150ms var(--g-ease-in, ease-in),
+    visibility 0s linear 150ms;
+}
+
+.lightbox.is-open {
+  opacity: 1;
+  visibility: visible;
+  transition:
+    opacity 200ms cubic-bezier(0.16, 1, 0.3, 1),
+    visibility 0s;
+}
+
+.lightbox-figure {
+  margin: 0;
+  display: grid;
+  place-items: center;
+  max-width: 100%;
+  max-height: 100%;
+}
+
+.lightbox-img {
+  display: block;
+  max-width: min(92vw, 96rem);
+  max-height: calc(100dvh - 12rem);
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  border-radius: 0.8rem;
+  opacity: 0;
+  transform: translateY(0.8rem) scale(0.985);
+  transition:
+    opacity 150ms var(--g-ease-in, ease-in),
+    transform 150ms var(--g-ease-in, ease-in);
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.lightbox.is-open .lightbox-img.is-ready {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 200ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 200ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.lightbox-counter {
+  position: absolute;
+  top: 1.8rem;
+  left: 50%;
+  transform: translateX(-50%);
+  color: rgba(251, 245, 236, 0.8);
+  font-size: 1.4rem;
+  letter-spacing: 0.04em;
+  pointer-events: none;
+}
+
+/* دکمه‌های آیکنی: مربع، حداقل ۴۴×۴۴ */
+.lightbox-btn {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: 4.8rem;
+  height: 4.8rem;
+  padding: 0;
+  border: 0.1rem solid rgba(255, 255, 255, 0.22);
+  border-radius: 1.2rem;
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--white);
+  cursor: pointer;
+  transition:
+    background-color 150ms var(--g-ease-out, ease-out),
+    border-color 150ms var(--g-ease-out, ease-out);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.lightbox-btn svg {
+  width: 2.4rem;
+  height: 2.4rem;
+}
+
+.lightbox-btn:focus-visible {
+  outline: 0.25rem solid var(--caramel-light, #efb769);
+  outline-offset: 0.2rem;
+}
+
+.lightbox-close {
+  top: 1.2rem;
+  left: 1.2rem;
+}
+
+.lightbox-prev,
+.lightbox-next {
+  top: 50%;
+  margin-top: -2.4rem;
+}
+
+/* در RTL: «قبلی» سمت راست، «بعدی» سمت چپ */
+.lightbox-prev {
+  right: 1.2rem;
+}
+.lightbox-next {
+  left: 1.2rem;
+}
+
+/* راهنمای دکمه (tooltip واقعی) — فقط وقتی هاور داریم یا فوکوس کیبورد */
+.lightbox-tip {
+  position: absolute;
+  top: calc(100% + 0.6rem);
+  left: 50%;
+  transform: translate(-50%, 0.3rem);
+  padding: 0.5rem 1rem;
+  border-radius: 0.6rem;
+  background: #fbf5ec;
+  color: #3a2210;
+  font-size: 1.2rem;
+  line-height: 1.4;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    opacity 100ms var(--g-ease-out, ease-out),
+    transform 100ms var(--g-ease-out, ease-out);
+}
+
+.lightbox-btn:focus-visible .lightbox-tip {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .lightbox-btn:hover {
+    background: rgba(255, 255, 255, 0.16);
+    border-color: rgba(255, 255, 255, 0.4);
+  }
+
+  .lightbox-btn:hover .lightbox-tip {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+}
+
+/* موبایل: دکمه‌های قبلی/بعدی پایین تصویر، تا روی عکس نیفتند */
+@media (max-width: 599px) {
+  .lightbox {
+    padding: 5.6rem 0.8rem 8rem;
+  }
+
+  .lightbox-img {
+    max-width: 100%;
+    max-height: calc(100dvh - 14rem);
+  }
+
+  .lightbox-prev,
+  .lightbox-next {
+    top: auto;
+    bottom: 1.6rem;
+    margin-top: 0;
+  }
+
+  .lightbox-prev {
+    right: auto;
+    left: calc(50% + 0.8rem);
+  }
+  .lightbox-next {
+    left: auto;
+    right: calc(50% + 0.8rem);
+  }
+
+  .lightbox-tip {
+    display: none;
+  }
+}
+
+html.lightbox-open {
+  overflow: hidden;
+}
+
+/* ---------- کاهش حرکت ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .gallery-grid.is-armed .gallery-item {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .gallery-item img,
+  .gallery-item::after,
+  .gallery-item-icon,
+  .lightbox,
+  .lightbox.is-open,
+  .lightbox-img,
+  .lightbox.is-open .lightbox-img.is-ready,
+  .lightbox-btn,
+  .lightbox-tip {
+    transition-duration: 1ms;
+  }
+
+  .gallery-item:hover img,
+  .gallery-item:focus-visible img {
+    transform: none;
+  }
+
+  .lightbox-img {
+    transform: none;
+  }
+}

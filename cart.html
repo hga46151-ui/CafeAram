@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+  <head>
+    <!-- تنظیمات اولیه صفحه -->
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- FIX: این اسکریپت قبلاً روی این صفحه وجود نداشت، برای همین
+         حالت تاریک ذخیره‌شده روی صفحات دیگه، اینجا اعمال نمی‌شد -->
+    <script>
+      (function () {
+        var saved = localStorage.getItem("cafe-arameh-theme");
+        if (saved === "dark" || saved === "light") {
+          document.documentElement.setAttribute("data-theme", saved);
+        } else if (window.matchMedia("(prefers-color-scheme: dark)").matches) {
+          document.documentElement.setAttribute("data-theme", "dark");
+        }
+      })();
+    </script>
+    <link rel="stylesheet" href="./styles/normalize.css" />
+    <link rel="stylesheet" href="./styles/style.css" />
+    
+    <link rel="stylesheet" href="./styles/polish.css" />
+    <link rel="stylesheet" href="./styles/search.css" />
+    <link rel="stylesheet" href="./styles/cart.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <!-- FIX: مسیر فایل قبلاً "logo-medallion.png" بود (بدون "(1)")
+         در حالی که فایل واقعی در همه‌ی صفحات دیگه "logo-medallion (1).png"ه،
+         پس آیکون تب مرورگر این صفحه شکسته بود -->
+    <link
+      rel="shortcut icon"
+      href="./images/logo-medallion-256.webp"
+      type="image/webp"
+    />
+    <title>سبد خرید | کافه آرام</title>
+  </head>
+  <body>
+    <div class="page-loader" id="pageLoader" aria-live="polite">
+      <div class="loader-inner">
+        <img src="./images/logo-medallion-256.webp" alt="" class="loader-logo" />
+        <p class="loader-brand">کافه آرام</p>
+        <div class="loader-track"><div class="loader-fill"></div></div>
+        <p class="loader-tagline">در حال دم کردن...</p>
+      </div>
+    </div>
+
+    <!-- بسته‌ی اصلی صفحه: از نوبار تا آخر فوتر همه داخل همینه، تا
+         نوبار (sticky) بتونه در کل همین محدوده -یعنی تا آخر فوتر- بالا بمونه -->
+    <div class="site-body" id="siteBody">
+      <!-- نوار اصلی ناوبری -->
+      <!-- FIX: قبلاً این نوبار فقط شامل لوگو و لینک‌های منو بود؛
+           .navbar-inner، دکمه‌ی تم، دکمه‌ی همبرگر (نسخه موبایل) و
+           لایه‌ی nav-overlay اصلاً وجود نداشتن، برای همین روی موبایل
+           هیچ راهی برای باز کردن منو نبود و دکمه‌ی تغییر تم هم غایب بود -->
+      <div class="site-body" id="siteBody">
+      <nav class="navbar" id="mainNavbar">
+        <div class="navbar-inner">
+          <h1 class="h1-navbar">
+            <a href="index.html" class="navbar-logo-link">
+              <img
+                src="./images/logo-medallion-256.webp"
+                alt="کافه آرام"
+                class="navbar-logo"
+              />
+            </a>
+          </h1>
+          <div class="navbar-actions">
+            <button
+              type="button"
+              class="theme-toggle"
+              aria-label="تغییر حالت روشن/تاریک"
+            >
+              <svg
+                class="theme-icon theme-icon-sun"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                aria-hidden="true"
+              >
+                <circle cx="12" cy="12" r="4" />
+                <path
+                  d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"
+                />
+              </svg>
+              <svg
+                class="theme-icon theme-icon-moon"
+                viewBox="0 0 24 24"
+                fill="currentColor"
+                aria-hidden="true"
+              >
+                <path d="M21 14.5A8.5 8.5 0 1 1 9.5 3 6.5 6.5 0 0 0 21 14.5z" />
+              </svg>
+            </button>
+            <button
+              type="button"
+              class="nav-toggle"
+              aria-label="باز کردن منو"
+              aria-expanded="false"
+              aria-controls="mainNav"
+            >
+              <span class="nav-toggle-bar"></span>
+              <span class="nav-toggle-bar"></span>
+              <span class="nav-toggle-bar"></span>
+            </button>
+          </div>
+        </div>
+        <div class="div-nav" id="mainNav">
+          <a href="index.html" class="nav-item">خانه</a>
+          <a href="menu.html" class="nav-item">منو</a>
+          <a href="index.html#reviews" class="nav-item">نظرات</a>
+          <a href="index.html#footer" class="nav-item">تماس با ما</a>
+          <a href="index.html#about" class="nav-item">درباره ما</a>
+        </div>
+        <div class="nav-overlay" id="navOverlay" aria-hidden="true"></div>
+      </nav>
+
+      <main class="cartpage" id="cartPage">
+        <div class="cartpage-frame">
+          <header class="cartpage-head">
+            <h1 class="cartpage-title">سبد خرید من</h1>
+            <p class="cartpage-sub"></p>
+          </header>
+          <ul class="cart-list"></ul>
+          <div class="cart-empty" hidden></div>
+          <aside class="cartpage-summary" aria-label="خلاصه‌ی سبد">
+            <h2>خلاصه</h2>
+            <dl class="cart-sum">
+              <div><dt>تعداد کل محصولات</dt><dd class="cartpage-count"></dd></div>
+              <div class="cart-sum-total"><dt>جمع کل</dt><dd class="cartpage-total"></dd></div>
+            </dl>
+            <div class="cart-foot-actions">
+              <a class="cart-btn cart-btn-primary" href="menu.html">ادامه خرید</a>
+            </div>
+          </aside>
+        </div>
+      </main>
+    </div>
+
+    <script src="./scripts/animations.js"></script>
+    <script src="./scripts/search.js"></script>
+    <script src="./scripts/nav-user.js"></script>
+    <script src="./scripts/cart.js"></script>
+  </body>
+</html>
