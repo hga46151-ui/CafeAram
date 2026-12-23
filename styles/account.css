@@ -1,0 +1,497 @@
+/* =====================================================================
+   حساب کاربری: پاپ‌آپ اطلاعات شخصی، پاپ‌آپ تأیید خروج، پیام خروج
+   فقط رنگ‌ها/فونت‌های موجود سایت؛ انیمیشن‌ها فقط transform/opacity.
+   ===================================================================== */
+:root {
+  --a-paper: var(--cream, #fbf5ec);
+  --a-card: #fffdf9;
+  --a-ink: #3a2312;
+  --a-soft: #7a5a3c;
+  --a-line: rgba(85, 51, 24, 0.18);
+  --a-accent: var(--brown2, #be7726);
+  --a-deep: var(--caramel-deep, #8a561b);
+  --a-light: var(--caramel-light, #efb769);
+  --a-err: #a3411a;
+  --a-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+[data-theme="dark"] {
+  --a-paper: #221810;
+  --a-card: #2b1d13;
+  --a-ink: #f2e8dc;
+  --a-soft: #c2a88c;
+  --a-line: rgba(242, 232, 220, 0.18);
+  --a-err: #f0a27f;
+}
+
+html.acc-lock {
+  overflow: hidden;
+  padding-right: var(--acc-sbw, 0);
+}
+
+/* ---------- پس‌زمینه و قاب پاپ‌آپ ---------- */
+.acc-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 920;
+  background: rgba(26, 14, 6, 0.55);
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 0.3s ease,
+    visibility 0s 0.3s;
+}
+.acc-overlay.is-open {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 0.3s ease;
+}
+.acc-dialog {
+  position: fixed;
+  z-index: 921;
+  top: 50%;
+  left: 50%;
+  display: flex;
+  flex-direction: column;
+  width: min(54rem, 100vw - 3.2rem);
+  max-height: min(88vh, 72rem);
+  background: var(--a-paper);
+  color: var(--a-ink);
+  border-radius: 4rem 2.4rem 4rem 2.4rem;
+  box-shadow: 0 3rem 8rem rgba(26, 14, 6, 0.45);
+  opacity: 0;
+  visibility: hidden;
+  transform: translate3d(-50%, calc(-50% + 2rem), 0) scale(0.96);
+  transition:
+    transform 0.35s var(--a-ease),
+    opacity 0.3s ease,
+    visibility 0s 0.35s;
+}
+.acc-dialog.is-open {
+  opacity: 1;
+  visibility: visible;
+  transform: translate3d(-50%, -50%, 0) scale(1);
+  transition:
+    transform 0.35s var(--a-ease),
+    opacity 0.3s ease;
+}
+.acc-dialog:focus {
+  outline: none;
+}
+.acc-dialog-sm {
+  width: min(44rem, 100vw - 3.2rem);
+}
+
+.acc-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.2rem;
+  padding: 2.4rem 2.6rem 1.6rem;
+  border-bottom: 0.1rem solid var(--a-line);
+}
+.acc-title {
+  margin: 0;
+  font-family: "Morabba", "Vazirmatn", Tahoma, sans-serif;
+  font-size: 3rem;
+  font-weight: 400;
+  line-height: 1.3;
+}
+.acc-sub {
+  margin: 0.2rem 0 0;
+  font-size: 1.4rem;
+  color: var(--a-soft);
+}
+.acc-close {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 4.4rem;
+  height: 4.4rem;
+  border: 0.1rem solid var(--a-line);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--a-ink);
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    transform 0.25s ease;
+}
+.acc-close:hover {
+  background: var(--a-card);
+  transform: rotate(90deg);
+}
+.acc-ico {
+  width: 2.2rem;
+  height: 2.2rem;
+}
+.acc-ico-lg {
+  width: 4.2rem;
+  height: 4.2rem;
+}
+.acc-body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 2rem 2.6rem 2.6rem;
+}
+
+/* ---------- فرم ---------- */
+.acc-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.6rem;
+}
+.acc-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+.acc-field label {
+  font-size: 1.4rem;
+  font-weight: 700;
+}
+.acc-field input {
+  min-height: 4.8rem;
+  padding: 0 1.4rem;
+  border: 0.15rem solid var(--a-line);
+  border-radius: 1.4rem;
+  background: var(--a-card);
+  color: var(--a-ink);
+  font: inherit;
+  font-size: 1.6rem;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+.acc-field input::placeholder {
+  color: var(--a-soft);
+  opacity: 0.7;
+}
+.acc-field input:focus {
+  outline: none;
+  border-color: var(--a-accent);
+  box-shadow: 0 0 0 0.35rem rgba(190, 119, 38, 0.25);
+}
+.acc-field.is-readonly input {
+  background: transparent;
+  border-style: dashed;
+  color: var(--a-soft);
+  cursor: default;
+}
+.acc-field.has-error input {
+  border-color: var(--a-err);
+}
+.acc-msg {
+  margin: 0;
+  font-size: 1.3rem;
+  color: var(--a-soft);
+}
+.acc-field.has-error .acc-msg {
+  color: var(--a-err);
+  font-weight: 700;
+}
+.acc-msg[hidden] {
+  display: none;
+}
+.acc-status {
+  min-height: 2rem;
+  margin: 0;
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--a-deep);
+}
+[data-theme="dark"] .acc-status {
+  color: var(--a-light);
+}
+.acc-status.is-pop {
+  animation: accPop 0.4s var(--a-ease);
+}
+@keyframes accPop {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 0.6rem, 0);
+  }
+}
+
+.acc-more {
+  margin-top: 2.2rem;
+  padding-top: 1.6rem;
+  border-top: 0.1rem dashed var(--a-line);
+}
+.acc-more summary {
+  display: flex;
+  align-items: center;
+  min-height: 4.4rem;
+  font-size: 1.5rem;
+  font-weight: 700;
+  cursor: pointer;
+  color: var(--a-deep);
+}
+[data-theme="dark"] .acc-more summary {
+  color: var(--a-light);
+}
+.acc-more[open] summary {
+  margin-bottom: 1.2rem;
+}
+
+/* ---------- دکمه‌ها ---------- */
+.acc-actions {
+  display: flex;
+  gap: 1rem;
+}
+.acc-actions-stack {
+  flex-direction: column;
+}
+.acc-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 4.8rem;
+  padding: 0 2.2rem;
+  border: 0.2rem solid var(--a-accent);
+  border-radius: 99rem;
+  font: inherit;
+  font-size: 1.5rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition:
+    transform 0.25s ease,
+    background-color 0.25s ease,
+    box-shadow 0.25s ease,
+    color 0.25s ease;
+}
+.acc-btn-primary {
+  background: var(--a-accent);
+  color: #fffaf2;
+  box-shadow: 0 0.6rem 1.6rem rgba(190, 119, 38, 0.3);
+}
+.acc-btn-primary:hover {
+  transform: translateY(-0.2rem);
+  box-shadow: 0 1rem 2.2rem rgba(190, 119, 38, 0.4);
+}
+.acc-btn-ghost {
+  background: transparent;
+  color: var(--a-ink);
+}
+.acc-btn-ghost:hover {
+  background: var(--a-accent);
+  color: #fffaf2;
+}
+/* «بله» عمداً کم‌رنگ است تا «خیر» پررنگ‌تر دیده شود */
+.acc-btn-quiet {
+  min-height: 4.4rem;
+  border-color: transparent;
+  background: transparent;
+  color: var(--a-soft);
+  font-weight: 500;
+}
+.acc-btn-quiet:hover {
+  background: rgba(190, 119, 38, 0.12);
+  color: var(--a-ink);
+}
+.acc-btn-lg {
+  min-height: 5.4rem;
+  font-size: 1.7rem;
+}
+.acc-close:focus-visible,
+.acc-btn:focus-visible,
+.acc-more summary:focus-visible,
+.acc-toast-close:focus-visible {
+  outline: 0.3rem solid var(--a-accent);
+  outline-offset: 0.2rem;
+}
+
+/* ---------- تأیید خروج ---------- */
+.acc-confirm {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.4rem;
+  padding: 3.2rem 2.6rem 2.6rem;
+  text-align: center;
+}
+.acc-confirm-art {
+  display: grid;
+  place-items: center;
+  width: 8.8rem;
+  height: 8.8rem;
+  border-radius: 50%;
+  color: var(--a-deep);
+  background: rgba(190, 119, 38, 0.1);
+  border: 0.1rem dashed var(--a-accent);
+}
+[data-theme="dark"] .acc-confirm-art {
+  color: var(--a-light);
+}
+.acc-title-c {
+  font-size: 2.8rem;
+}
+.acc-desc {
+  margin: 0 0 1rem;
+  max-width: 34rem;
+  font-size: 1.5rem;
+  line-height: 1.9;
+  color: var(--a-soft);
+}
+.acc-confirm .acc-actions {
+  width: 100%;
+}
+
+/* ---------- پیام خروج با نوار زمان ---------- */
+.acc-toast {
+  position: fixed;
+  z-index: 930;
+  top: 10rem;
+  left: 50%;
+  width: min(46rem, 100vw - 3.2rem);
+  overflow: hidden;
+  background: var(--a-paper);
+  color: var(--a-ink);
+  border: 0.1rem solid var(--a-line);
+  border-radius: 2rem;
+  box-shadow: 0 1.6rem 4rem rgba(26, 14, 6, 0.35);
+  opacity: 0;
+  transform: translate3d(-50%, -1.6rem, 0);
+  transition:
+    opacity 0.4s ease,
+    transform 0.4s var(--a-ease);
+}
+.acc-toast.is-in {
+  opacity: 1;
+  transform: translate3d(-50%, 0, 0);
+}
+.acc-toast.is-out {
+  opacity: 0;
+  transform: translate3d(-50%, -1rem, 0);
+}
+.acc-toast-row {
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+  padding: 1.6rem 1.6rem 1.8rem 1.4rem;
+}
+.acc-toast-ico {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 3.8rem;
+  height: 3.8rem;
+  border-radius: 50%;
+  background: var(--a-accent);
+  color: #fffaf2;
+}
+.acc-toast-text {
+  flex: 1;
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 500;
+  line-height: 1.8;
+}
+.acc-toast-close {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 4rem;
+  height: 4rem;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--a-soft);
+  cursor: pointer;
+}
+.acc-toast-close:hover {
+  background: rgba(190, 119, 38, 0.14);
+}
+.acc-toast-bar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 0.5rem;
+  background: linear-gradient(90deg, var(--a-deep), var(--a-accent), var(--a-light));
+  transform-origin: right center;
+  animation: accBar var(--dur, 5s) linear forwards;
+}
+@keyframes accBar {
+  from {
+    transform: scaleX(1);
+  }
+  to {
+    transform: scaleX(0);
+  }
+}
+
+@media (max-width: 480px) {
+  .acc-dialog:not(.acc-dialog-sm) {
+    width: 100vw;
+    height: 100dvh;
+    max-height: none;
+    border-radius: 0;
+  }
+  .acc-head,
+  .acc-body {
+    padding-inline: 1.8rem;
+  }
+  .acc-toast {
+    top: 8.6rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .acc-dialog,
+  .acc-dialog.is-open,
+  .acc-toast,
+  .acc-toast.is-in,
+  .acc-toast.is-out {
+    transition: opacity 0.15s linear, visibility 0s;
+  }
+  .acc-dialog,
+  .acc-dialog.is-open {
+    transform: translate3d(-50%, -50%, 0);
+  }
+  .acc-toast,
+  .acc-toast.is-in,
+  .acc-toast.is-out {
+    transform: translate3d(-50%, 0, 0);
+  }
+  /* نوار زمان اطلاعات است، نه تزئین؛ پله‌ای (ثانیه‌ای) پیش می‌رود */
+  .acc-toast-bar {
+    animation-timing-function: steps(5, end);
+  }
+  .acc-status.is-pop,
+  .acc-close:hover,
+  .acc-btn-primary:hover {
+    animation: none;
+    transform: none;
+  }
+}
+
+/* ---------- پاپ‌آپ خوش‌آمد بعد از ثبت‌نام ---------- */
+.acc-welcome .acc-welcome-close {
+  position: absolute;
+  top: 1.6rem;
+  left: 1.6rem; /* بالا سمت چپ */
+}
+.acc-welcome .acc-confirm {
+  padding-top: 4.4rem;
+  padding-bottom: 3.4rem;
+}
+.acc-welcome .acc-title {
+  font-size: 4rem;
+}
+.acc-welcome-lead {
+  margin: 0;
+  font-family: "Morabba", "Vazirmatn", Tahoma, sans-serif;
+  font-size: 2.4rem;
+  line-height: 1.5;
+  color: var(--a-deep);
+}
+[data-theme="dark"] .acc-welcome-lead {
+  color: var(--a-light);
+}
+.acc-welcome-desc {
+  margin: 0;
+  max-width: 32rem;
+  font-size: 1.35rem;
+}

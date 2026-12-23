@@ -56,8 +56,8 @@
     box.textContent = msg;
   };
 
-  const enter = (phone) => {
-    try { localStorage.setItem(SESSION, phone); } catch {}
+  const enter = (phone, flash) => {
+    try { localStorage.setItem(SESSION, phone); if (flash) localStorage.setItem("aram-flash", flash); } catch {}
     location.href = "dashboard.html";
   };
 
@@ -90,7 +90,7 @@
     if (users[phone]) return showError(form, "با این شماره قبلاً ثبت‌نام شده است. وارد شوید.");
     users[phone] = { name, phone, pass: await hash(pass), createdAt: Date.now() };
     write(USERS, users);
-    enter(phone);
+    enter(phone, "register");
   });
 
   bind(".auth-form-login", async (form) => {
@@ -99,6 +99,6 @@
     const user = phone && read(USERS, {})[phone];
     if (!user || user.pass !== (await hash(pass)))
       return showError(form, "شماره یا رمز عبور درست نیست.");
-    enter(phone);
+    enter(phone, "login");
   });
 })();

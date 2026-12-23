@@ -21,9 +21,7 @@
     set("dashSince", new Intl.DateTimeFormat("fa-IR-u-ca-persian", { month: "long", year: "numeric" }).format(user.createdAt));
   } catch {}
 
-  document.getElementById("dashLogout")?.addEventListener("click", () => {
-    try { localStorage.removeItem("aram-session"); } catch {}
-  });
+  /* خروج از حساب با پاپ‌آپ تأیید در account.js انجام می‌شود */
 
   /* منوهای هنوز-ساخته‌نشده نباید صفحه را به بالا بپرانند */
   document.querySelectorAll('.dash-nav a[href="#"]').forEach((a) =>
